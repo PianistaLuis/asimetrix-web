@@ -427,13 +427,13 @@ const PARTNERS_DATA = [
   },
   {
     id: 'google',
-    name: 'Google',
-    short: 'Google',
+    name: 'Google Cloud',
+    short: 'Google Cloud',
     category: 'Nube & Productividad',
     catSlug: 'cloud',
     tier: 'Cloud, Data Analytics & AI',
-    url: 'https://www.google.com',
-    domain: 'google.com',
+    url: 'https://cloud.google.com',
+    domain: 'cloud.google.com',
     role: 'Infraestructura Google Cloud, analítica de escala empresarial en BigQuery, plataforma de IA Vertex AI y suite Google Workspace.',
     useCases: ['Data Warehousing en tiempo real', 'Agentes de IA generativa empresarial', 'Modernización de aplicaciones'],
   },
@@ -468,8 +468,8 @@ const PARTNERS_DATA = [
     category: 'Infraestructura & Redes',
     catSlug: 'infraestructura',
     tier: 'AI-Native Core & WAN Networking',
-    url: 'https://www.juniper.net',
-    domain: 'juniper.net',
+    url: 'https://www.juniper.com',
+    domain: 'juniper.com',
     role: 'Enrutamiento y conmutación de núcleo para centros de datos, interconexión segura multi-sede y operación asistida por Mist AI.',
     useCases: ['Switching de núcleo de alta capacidad', 'Enlaces seguros entre sucursales', 'Redes autónomas con telemetría IA'],
   },
@@ -675,7 +675,7 @@ const SOLUTIONS_CATALOG = [
     ],
   },
   {
-    slug: 'tecnologia-de-punta',
+    slug: 'tecnologia-punta',
     code: 'LÍNEA 04 · IA CORPORATIVA, AIOPS & CIBERDEFENSA',
     shortTitle: 'Tecnología de Punta',
     title: 'Soluciones de Avanzada, IA Privada y Ciberseguridad',
@@ -954,36 +954,98 @@ const SUPPORT_FAQS = [
 ];
 
 // ============================================================================
-// 9. UTILIDADES DE ENRUTAMIENTO MULTIPÁGINA Y DETECCIÓN DE SANDBOX VS VERCEL
+// 8B. GUÍAS EJECUTIVAS PARA CIOs Y GERENTES DE TI (MODAL INTERNO EN /recursos)
 // ============================================================================
-const detectPreviewSandbox = () => {
-  if (typeof window === 'undefined') return true;
-  const { protocol, hostname } = window.location;
-  return (
-    protocol === 'about:' ||
-    protocol === 'blob:' ||
-    protocol === 'data:' ||
-    hostname.includes('usercontent.goog') ||
-    hostname.includes('webcontainer') ||
-    hostname === ''
-  );
-};
+const EXECUTIVE_GUIDES = [
+  {
+    id: 'guia-drp-inmutable',
+    tag: 'GUÍA CIO · CIBER-RESILIENCIA',
+    readTime: 'Lectura 4 min',
+    title: 'Arquitectura 3-2-1-1-0: Cómo blindar su ERP y bases de datos ante Ransomware moderno',
+    summary:
+      'Lineamientos prácticos para diseñar repositorios Linux endurecidos inmutables, aislamiento de red de respaldo y pruebas automatizadas de recuperación en menos de 15 minutos.',
+    sections: [
+      {
+        heading: '1. Por qué el respaldo tradicional ya no es suficiente',
+        body: 'Los ataques corporativos actuales buscan primero comprometer credenciales administrativas para cifrar o eliminar los repositorios de backup antes de impactar los servidores productivos.',
+      },
+      {
+        heading: '2. Inmutabilidad criptográfica y separación de planos',
+        body: 'Con Veeam y repositorios Red Hat endurecidos sin acceso SSH ni unión al dominio Windows, ningún administrador ni atacante puede borrar bloques dentro del período de retención.',
+      },
+      {
+        heading: '3. Verificación automatizada de RTO y RPO',
+        body: 'Un respaldo no probado es un riesgo latente. Ejecutamos laboratorios aislados que levantan las máquinas virtuales críticas semanalmente y certifican la integridad de sus bases transaccionales.',
+      },
+    ],
+    recommendedSolution: 'Adecuación y Optimización de Infraestructura Crítica',
+    recommendedPath: '/soluciones/infraestructura',
+  },
+  {
+    id: 'guia-finops-multicloud',
+    tag: 'PLAYBOOK CFO & TI · CLOUD',
+    readTime: 'Lectura 5 min',
+    title: 'Gobierno FinOps Multi-Cloud en Latinoamérica: De costos impredecibles a eficiencia auditada',
+    summary:
+      'Metodología para dimensionar cargas híbridas entre AWS, Microsoft Azure, Google Cloud y centros de datos locales HPE evitando sobredimensionamiento y facturación sorpresa.',
+    sections: [
+      {
+        heading: '1. Qué cargas deben ir a la nube y cuáles permanecer en casa',
+        body: 'Evaluamos latencia transaccional, transferencia de datos (egress) y licenciamiento existente para ubicar cada sistema donde entregue el mejor costo por transacción.',
+      },
+      {
+        heading: '2. Etiquetado financiero y derechos de cómputo (Rightsizing)',
+        body: 'Reducimos entre un 24% y un 40% del gasto mensual eliminando instancias ociosas, ajustando almacenamiento por niveles y programando ambientes de desarrollo.',
+      },
+      {
+        heading: '3. Automatización BPM/RPA conectada al negocio',
+        body: 'Liberamos cientos de horas mensuales integrando sistemas contables, bancarios y comerciales mediante flujos auditables sin intervención manual.',
+      },
+    ],
+    recommendedSolution: 'Transformación Digital, Cloud y Automatización',
+    recommendedPath: '/soluciones/transformacion-digital',
+  },
+  {
+    id: 'guia-ia-privada-rag',
+    tag: 'BLUEPRINT 2026 · IA & AIOPS',
+    readTime: 'Lectura 4 min',
+    title: 'IA Generativa Privada (RAG) y AIOps: Productividad ejecutiva sin exponer datos confidenciales',
+    summary:
+      'Cómo desplegar asistentes corporativos conectados a contratos, manuales y bases internas bajo control de identidad Zero-Trust y observabilidad autónoma.',
+    sections: [
+      {
+        heading: '1. Cero entrenamiento de modelos públicos',
+        body: 'Desplegamos modelos empresariales dentro de tenants privados en Azure AI o Google Vertex AI donde sus documentos permanecen cifrados bajo sus propias llaves.',
+      },
+      {
+        heading: '2. Control de acceso por rol e identidad Entra ID',
+        body: 'Cada colaborador consulta únicamente la documentación autorizada para su cargo, con citas exactas del documento fuente y bitácora completa de auditoría.',
+      },
+      {
+        heading: '3. De monitoreo reactivo a correlación autónoma OpsRamp',
+        body: 'Reducimos más del 80% del ruido de alertas correlacionando red, servidores, hipervisores y nube en una sola vista de causa raíz.',
+      },
+    ],
+    recommendedSolution: 'Soluciones de Avanzada, IA Privada y Ciberseguridad',
+    recommendedPath: '/soluciones/tecnologia-punta',
+  },
+];
 
+// ============================================================================
+// 9. UTILIDADES DE ENRUTAMIENTO SPA MULTIPÁGINA (100% EN LA MISMA PESTAÑA)
+// ============================================================================
 const normalizeRoutePath = (raw) => {
   if (!raw) return '/';
-  let cleaned = raw.trim();
+  let cleaned = String(raw).trim();
   if (cleaned.startsWith('#')) cleaned = cleaned.slice(1);
   if (!cleaned.startsWith('/')) cleaned = '/' + cleaned;
   if (cleaned.length > 1 && cleaned.endsWith('/')) cleaned = cleaned.slice(0, -1);
+  if (cleaned === '/soluciones/tecnologia-de-punta') return '/soluciones/tecnologia-punta';
   return cleaned || '/';
 };
 
 const readCurrentRouteFromWindow = () => {
   if (typeof window === 'undefined') return '/';
-  const hash = window.location.hash;
-  if (hash && hash.startsWith('#/')) {
-    return normalizeRoutePath(hash);
-  }
   const pathname = window.location.pathname;
   if (
     pathname &&
@@ -993,15 +1055,18 @@ const readCurrentRouteFromWindow = () => {
   ) {
     return normalizeRoutePath(pathname);
   }
+  const hash = window.location.hash;
+  if (hash && hash.startsWith('#/')) {
+    return normalizeRoutePath(hash);
+  }
   return '/';
 };
 
 // ============================================================================
-// 10. COMPONENTE PRINCIPAL — ASIMETRIX MULTI-PAGE ENTERPRISE PLATFORM
+// 10. COMPONENTE PRINCIPAL — ASIMETRIX MULTI-PAGE ENTERPRISE PLATFORM (SPA)
 // ============================================================================
 export default function App() {
-  const isSandbox = useMemo(() => detectPreviewSandbox(), []);
-  const [route, setRoute] = useState(() => readCurrentRouteFromWindow());
+  const [currentPath, setCurrentPath] = useState(() => readCurrentRouteFromWindow());
 
   // Estados de Navegación Superior, Mega-Menús y Command Palette (⌘K)
   const [activeMega, setActiveMega] = useState(null);
@@ -1011,14 +1076,19 @@ export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
 
-  // Estados de Interacción en Home
+  // Estados de Interacción en Home y /core
   const [heroTab, setHeroTab] = useState('infra');
   const [selectedIndustryId, setSelectedIndustryId] = useState('banca');
+  const [homeFaqIdx, setHomeFaqIdx] = useState(0);
+  const [coreCompareLayer, setCoreCompareLayer] = useState('all');
 
-  // Estados de Páginas Internas
+  // Estados de Páginas Internas (/soluciones, /aliados, /recursos, /soporte)
   const [solutionSubTab, setSolutionSubTab] = useState(0);
-  const [partnerFilter, setPartnerFilter] = useState('Todos');
+  const [selectedPartnerCategory, setSelectedPartnerCategory] = useState('Todos');
   const [partnerSearch, setPartnerSearch] = useState('');
+  const [highlightedPartnerId, setHighlightedPartnerId] = useState(null);
+  const [activeGuideModal, setActiveGuideModal] = useState(null);
+  const [supportTriageLevel, setSupportTriageLevel] = useState('p1');
 
   // Estados de Recursos (/recursos)
   const [diagPriority, setDiagPriority] = useState('continuidad');
@@ -1068,40 +1138,42 @@ export default function App() {
     }
   }, []);
 
-  // Escucha de cambios de ruta (hashchange + popstate) para multi-página real
+  // Sincronización con los botones Atrás / Adelante del navegador (popstate) en la misma pestaña
   useEffect(() => {
-    const syncRoute = () => {
+    const handlePopState = () => {
       const next = readCurrentRouteFromWindow();
-      setRoute(next);
+      setCurrentPath(next);
       setSolutionSubTab(0);
+      setActiveMega(null);
+      setMobileDrawerOpen(false);
+      setCmdOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', syncRoute);
-    window.addEventListener('popstate', syncRoute);
-    return () => {
-      window.removeEventListener('hashchange', syncRoute);
-      window.removeEventListener('popstate', syncRoute);
-    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Sincroniza subrutas automáticas (ej. /aliados/cloud, /recursos/modernizar, /soporte/faqs)
+  // Sincroniza subrutas automáticas cuando cambia currentPath
   useEffect(() => {
-    if (route === '/aliados/cloud') setPartnerFilter('Nube & Productividad');
-    else if (route === '/aliados/infraestructura') setPartnerFilter('Infraestructura & Redes');
-    else if (route === '/aliados/virtualizacion') setPartnerFilter('Virtualización & Linux');
-    else if (route === '/aliados/aiops') setPartnerFilter('Observabilidad, Respaldo & Gobernanza');
-    else if (route === '/aliados') setPartnerFilter('Todos');
+    if (currentPath === '/aliados/cloud') setSelectedPartnerCategory('Nube & Productividad');
+    else if (currentPath === '/aliados/infraestructura') setSelectedPartnerCategory('Infraestructura & Redes');
+    else if (currentPath === '/aliados/virtualizacion') setSelectedPartnerCategory('Virtualización & Linux');
+    else if (currentPath === '/aliados/aiops') setSelectedPartnerCategory('Observabilidad, Respaldo & Gobernanza');
 
-    if (route.startsWith('/recursos/') || route.startsWith('/soporte/') || route.startsWith('/organizacion/')) {
-      const subId = route.split('/')[2];
+    if (
+      currentPath.startsWith('/recursos/') ||
+      currentPath.startsWith('/soporte/') ||
+      currentPath.startsWith('/organizacion/')
+    ) {
+      const subId = currentPath.split('/')[2];
       if (subId) {
         setTimeout(() => {
           const el = document.getElementById(`sec-${subId}`);
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 120);
+        }, 110);
       }
     }
-  }, [route]);
+  }, [currentPath]);
 
   // Atajo global Ctrl+K / Cmd+K para el Explorador Rápido
   useEffect(() => {
@@ -1112,77 +1184,100 @@ export default function App() {
       } else if (e.key === 'Escape') {
         setCmdOpen(false);
         setActiveMega(null);
+        setActiveGuideModal(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Navegación interna programática (usada en Sandbox o en el logo principal)
-  const navigateInPlace = (targetPath) => {
+  // ==========================================================================
+  // FUNCIÓN ÚNICA DE NAVEGACIÓN SPA EN LA MISMA PESTAÑA (CERO NUEVAS PESTAÑAS)
+  // ==========================================================================
+  const navigateTo = (targetPath, options = {}) => {
     const clean = normalizeRoutePath(targetPath);
+
+    // Cerrar todos los menús flotantes y modales de navegación
+    if (megaCloseTimerRef.current) clearTimeout(megaCloseTimerRef.current);
     setActiveMega(null);
     setMobileDrawerOpen(false);
     setCmdOpen(false);
-    try {
-      window.location.hash = clean;
-    } catch {
-      // ignore if restricted
+    setActiveGuideModal(null);
+
+    // Aplicar parámetros opcionales de estado antes de renderizar la vista destino
+    if (options.partnerCategory) {
+      setSelectedPartnerCategory(options.partnerCategory);
+    } else if (clean === '/aliados' && !options.highlightPartner) {
+      setSelectedPartnerCategory('Todos');
     }
-    setRoute(clean);
-    setSolutionSubTab(0);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (options.highlightPartner) {
+      setSelectedPartnerCategory('Todos');
+      setPartnerSearch('');
+      setHighlightedPartnerId(options.highlightPartner);
+    } else if (!clean.startsWith('/aliados')) {
+      setHighlightedPartnerId(null);
+    }
+
+    if (options.preselectedService) {
+      setFormState((prev) => ({
+        ...prev,
+        solutionLine: options.preselectedService,
+        details: options.prefillDetails || prev.details,
+      }));
+      setBriefReady(null);
+    }
+
+    if (options.meetingMode) {
+      setFormState((prev) => ({
+        ...prev,
+        meetingMode: options.meetingMode,
+      }));
+    }
+
+    setSolutionSubTab(typeof options.solutionTab === 'number' ? options.solutionTab : 0);
+    setCurrentPath(clean);
+
+    // Actualizar URL limpia en Vercel / Cloudflare sin recargar ni abrir pestaña
+    try {
+      window.history.pushState({}, '', clean);
+    } catch (err) {
+      // Fallback silencioso en entornos embebidos con origen restringido
+    }
+
+    if (options.scrollToId) {
+      setTimeout(() => {
+        const targetEl = document.getElementById(options.scrollToId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 90);
+    } else if (options.focusContactForm) {
+      setTimeout(() => {
+        if (contactFormRef.current) {
+          contactFormRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 110);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  // Construye URL segura basada en hash para abrir en nueva pestaña sin 404 en Vercel/Cloudflare
-  const buildExternalTabHref = (targetPath) => {
-    const clean = normalizeRoutePath(targetPath);
-    if (typeof window === 'undefined') return `#${clean}`;
-    const base = `${window.location.origin}${window.location.pathname}`;
-    return `${base}#${clean}`;
-  };
-
-  // ==========================================================================
-  // COMPONENTE INTELIGENTE <RouteLink />
-  // - En Vercel / Cloudflare / localhost: abre cada sección/submenú en OTRA PESTAÑA (target="_blank")
-  // - En el visor Sandbox: navega instantáneamente dentro de la vista previa para poder probar todo
-  // ==========================================================================
-  const RouteLink = ({
-    to,
-    sameTab = false,
-    className = '',
-    children,
-    onClickAfter,
-    title,
-  }) => {
-    const clean = normalizeRoutePath(to);
-    const openInNewTab = !isSandbox && !sameTab;
-
-    const handleClick = (e) => {
-      setActiveMega(null);
-      setMobileDrawerOpen(false);
-      setCmdOpen(false);
-      if (onClickAfter) onClickAfter();
-
-      if (!openInNewTab) {
-        e.preventDefault();
-        navigateInPlace(clean);
-      }
-    };
-
-    return (
-      <a
-        href={openInNewTab ? buildExternalTabHref(clean) : `#${clean}`}
-        target={openInNewTab ? '_blank' : undefined}
-        rel={openInNewTab ? 'noopener noreferrer' : undefined}
-        onClick={handleClick}
-        title={title}
-        className={className}
-      >
-        {children}
-      </a>
-    );
-  };
+  // Botón reutilizable de navegación interna 100% en la misma pestaña (<button type="button">)
+  const NavButton = ({ to, options, className = '', children, title }) => (
+    <button
+      type="button"
+      title={title}
+      onClick={() => navigateTo(to, options)}
+      className={`text-left cursor-pointer ${className}`}
+    >
+      {children}
+    </button>
+  );
 
   // Control suave de apertura/cierre de Mega-Menús sin parpadeos
   const openMegaMenu = (key) => {
@@ -1232,32 +1327,31 @@ export default function App() {
     showToast(`${label} copiado: ${text}`);
   };
 
-  const openWhatsApp = (text) => {
-    const url = `https://wa.me/584242712180?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
+  // URL para el enlace secundario explícito de WhatsApp (solo en /contacto, /soporte y tarjeta FAQ)
+  const buildWhatsAppHref = (text) =>
+    `https://wa.me/584242712180?text=${encodeURIComponent(text)}`;
 
-  // Resultados dinámicos del Command Palette (⌘K)
+  // Resultados dinámicos del Command Palette (⌘K) — TODOS navegan en la misma pestaña
   const commandItems = useMemo(() => {
     const baseItems = [
-      { group: 'Páginas Principales', label: 'Inicio · Plataforma Ejecutiva Asimetrix', type: 'route', to: '/' },
-      { group: 'Páginas Principales', label: 'Portafolio General de Soluciones B2B', type: 'route', to: '/soluciones' },
-      { group: 'Páginas Principales', label: 'Ecosistema Global de Aliados Tecnológicos', type: 'route', to: '/aliados' },
-      { group: 'Páginas Principales', label: 'Centro de Recursos, Diagnóstico TI e Industrias', type: 'route', to: '/recursos' },
-      { group: 'Páginas Principales', label: 'Soporte, Continuidad Operativa, SLAs y FAQs', type: 'route', to: '/soporte' },
-      { group: 'Páginas Principales', label: 'Nuestra Organización, Valores y Metodología', type: 'route', to: '/organizacion' },
-      { group: 'Páginas Principales', label: 'Contacto y Google Maps · Torre Chacao Piso 7', type: 'route', to: '/contacto' },
+      { group: 'Páginas Principales', label: 'Inicio · Plataforma Ejecutiva Asimetrix', to: '/' },
+      { group: 'Arquitectura Unificada', label: '✦ Asimetrix Core · Gobernanza, Observabilidad & Comparador 2026', to: '/core' },
+      { group: 'Páginas Principales', label: 'Portafolio General de Soluciones B2B', to: '/soluciones' },
+      { group: 'Páginas Principales', label: 'Ecosistema Global de Aliados Tecnológicos', to: '/aliados' },
+      { group: 'Páginas Principales', label: 'Centro de Recursos, Diagnóstico TI y Guías CIO', to: '/recursos' },
+      { group: 'Páginas Principales', label: 'Soporte, Continuidad Operativa, SLAs y Triaje NOC', to: '/soporte' },
+      { group: 'Páginas Principales', label: 'Nuestra Organización, Valores y Metodología', to: '/organizacion' },
+      { group: 'Páginas Principales', label: 'Contacto y Google Maps · Torre Chacao Piso 7', to: '/contacto' },
       ...SOLUTIONS_CATALOG.map((s) => ({
         group: 'Líneas de Solución Dedicadas',
         label: `${s.title} (${s.layerTag})`,
-        type: 'route',
         to: `/soluciones/${s.slug}`,
       })),
       ...PARTNERS_DATA.map((p) => ({
-        group: 'Sitios Oficiales de Marcas Aliadas',
-        label: `${p.name} — Visitar ${p.domain}`,
-        type: 'external',
-        url: p.url,
+        group: 'Ficha de Integración de Fabricantes Aliados',
+        label: `${p.name} (${p.tier}) — Ver integración en Aliados`,
+        to: '/aliados',
+        options: { highlightPartner: p.id },
       })),
     ];
 
@@ -1280,8 +1374,8 @@ export default function App() {
   );
 
   const filteredPartners = useMemo(() => {
-    return PARTNERS_DATA.filter((p) => {
-      const matchCat = partnerFilter === 'Todos' || p.category === partnerFilter;
+    const list = PARTNERS_DATA.filter((p) => {
+      const matchCat = selectedPartnerCategory === 'Todos' || p.category === selectedPartnerCategory;
       const q = partnerSearch.trim().toLowerCase();
       const matchQ =
         !q ||
@@ -1291,13 +1385,21 @@ export default function App() {
         p.domain.toLowerCase().includes(q);
       return matchCat && matchQ;
     });
-  }, [partnerFilter, partnerSearch]);
+
+    if (highlightedPartnerId) {
+      return [...list].sort((a, b) =>
+        a.id === highlightedPartnerId ? -1 : b.id === highlightedPartnerId ? 1 : 0
+      );
+    }
+    return list;
+  }, [selectedPartnerCategory, partnerSearch, highlightedPartnerId]);
 
   // Recomendación calculada del Simulador de Diagnóstico TI (/recursos)
   const diagnosticRecommendation = useMemo(() => {
     const map = {
       continuidad: {
         title: 'Arquitectura de Alta Disponibilidad & Respaldo Inmutable',
+        solutionName: 'Adecuación y Optimización de Infraestructura Crítica',
         route: '/soluciones/infraestructura',
         score: diagEnv === 'onprem' ? 64 : 78,
         summary:
@@ -1306,6 +1408,7 @@ export default function App() {
       },
       cloud: {
         title: 'Modernización Multi-Cloud & Automatización Operativa',
+        solutionName: 'Transformación Digital, Cloud y Automatización',
         route: '/soluciones/transformacion-digital',
         score: diagScale === 'enterprise' ? 86 : 79,
         summary:
@@ -1314,7 +1417,8 @@ export default function App() {
       },
       ia: {
         title: 'Observabilidad Autónoma AIOps, IA Privada & Ciberdefensa',
-        route: '/soluciones/tecnologia-de-punta',
+        solutionName: 'Soluciones de Avanzada, IA Privada y Ciberseguridad',
+        route: '/soluciones/tecnologia-punta',
         score: 88,
         summary:
           'Implementamos correlación predictiva de incidentes full-stack y copilotos RAG aislados sobre su propia documentación corporativa bajo Zero-Trust.',
@@ -1322,6 +1426,7 @@ export default function App() {
       },
       gobernanza: {
         title: 'Plan Maestro TI, Optimización FinOps & Gobierno ITSM',
+        solutionName: 'Soluciones Estratégicas y Consultoría TI',
         route: '/soluciones/estrategicas',
         score: 82,
         summary:
@@ -1381,20 +1486,21 @@ export default function App() {
       code,
       createdAt: new Date().toLocaleString('es-VE'),
     });
-    showToast('Brief ejecutivo generado y listo para envío');
+    showToast('Brief ejecutivo generado y listo para despacho');
   };
 
-  // Determinación de vista activa según la ruta
+  // Determinación de vista activa según currentPath
   const activeSectionKey = useMemo(() => {
-    if (route === '/') return 'home';
-    if (route.startsWith('/soluciones')) return 'soluciones';
-    if (route.startsWith('/aliados')) return 'aliados';
-    if (route.startsWith('/recursos')) return 'recursos';
-    if (route.startsWith('/soporte')) return 'soporte';
-    if (route.startsWith('/organizacion')) return 'organizacion';
-    if (route.startsWith('/contacto')) return 'contacto';
+    if (currentPath === '/') return 'home';
+    if (currentPath.startsWith('/core')) return 'core';
+    if (currentPath.startsWith('/soluciones')) return 'soluciones';
+    if (currentPath.startsWith('/aliados')) return 'aliados';
+    if (currentPath.startsWith('/recursos')) return 'recursos';
+    if (currentPath.startsWith('/soporte')) return 'soporte';
+    if (currentPath.startsWith('/organizacion')) return 'organizacion';
+    if (currentPath.startsWith('/contacto')) return 'contacto';
     return 'home';
-  }, [route]);
+  }, [currentPath]);
 
   // ==========================================================================
   // SUB-RENDER: MAPA INTERACTIVO GOOGLE MAPS (USADO EN /contacto)
@@ -1434,7 +1540,7 @@ export default function App() {
             {[
               { label: 'Edificio · 18x', z: 18 },
               { label: 'Eje Chacao · 16x', z: 16 },
-              { label: 'Caracas · 12x', z: 12 },
+              { label: 'Caracas · 13x', z: 13 },
             ].map((preset) => (
               <button
                 key={preset.z}
@@ -1580,10 +1686,10 @@ export default function App() {
   );
 
   // ==========================================================================
-  // VISTAS DEDICADAS MULTIPÁGINA (MODELO ROCKETBOT + DISEÑO ATOM)
+  // VISTAS DEDICADAS MULTIPÁGINA (100% NAVEGACIÓN EN LA MISMA PESTAÑA)
   // ==========================================================================
 
-  // VISTA 1: PÁGINA PRINCIPAL EJECUTIVA (#/)
+  // VISTA 1: PÁGINA PRINCIPAL EJECUTIVA (/)
   const renderHomePage = () => (
     <>
       {/* HERO EJECUTIVO CON ASIMETRIX CORE LIVE CONSOLE */}
@@ -1598,10 +1704,14 @@ export default function App() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-xs font-bold text-[#322D86] mb-6 shadow-sm">
+            <NavButton
+              to="/core"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6F7FC] hover:bg-[#ECEFFA] border border-[#E4E7F2] text-xs font-bold text-[#322D86] mb-6 shadow-sm transition-colors"
+            >
               <Sparkles className="w-3.5 h-3.5 text-[#F5B400]" />
               <span>Arquitectura Empresarial, Multi-Cloud, IA Privada &amp; Continuidad Operativa</span>
-            </div>
+              <ChevronRight className="w-3.5 h-3.5 text-[#322D86]" />
+            </NavButton>
 
             <h1
               style={{ fontFamily: "'Montserrat', sans-serif" }}
@@ -1620,25 +1730,26 @@ export default function App() {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <RouteLink
+              <NavButton
                 to="/contacto"
+                options={{ focusContactForm: true }}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-sm sm:text-base font-bold shadow-[0_16px_35px_-10px_rgba(50,45,134,0.55)] transition-all"
               >
-                <span>Agendar diagnóstico con Ingeniería</span>
-                <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-              </RouteLink>
+                <span>Solicitar diagnóstico con un especialista</span>
+                <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+              </NavButton>
 
-              <RouteLink
+              <NavButton
                 to="/soluciones"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white hover:bg-[#F6F7FC] text-slate-900 border border-[#E4E7F2] text-sm sm:text-base font-bold transition-all"
               >
-                <span>Explorar suite de soluciones</span>
-                <ArrowUpRight className="w-4 h-4 text-[#322D86]" />
-              </RouteLink>
+                <span>Explorar soluciones</span>
+                <ChevronRight className="w-4 h-4 text-[#322D86]" />
+              </NavButton>
             </div>
           </div>
 
-          {/* ASIMETRIX CORE LIVE CONSOLE (DARK-INDIGO HIGH-CONTRAST INTERACTIVE WINDOW) */}
+          {/* ASIMETRIX CORE LIVE CONSOLE */}
           <div className="mt-14 max-w-5xl mx-auto rounded-[30px] bg-[#0E0C2B] text-white border border-[#2B266E] shadow-[0_32px_90px_-22px_rgba(20,17,59,0.45)] overflow-hidden">
             <div className="px-4 sm:px-6 py-3.5 bg-[#14113B] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -1696,7 +1807,6 @@ export default function App() {
                 </span>
               </div>
 
-              {/* Flujo SVG animado entre los 4 nodos de arquitectura */}
               <div className="relative pt-7">
                 <svg
                   viewBox="0 0 800 36"
@@ -1735,26 +1845,25 @@ export default function App() {
                   ))}
                 </div>
 
-                {/* Sitios oficiales directos de las marcas activas en este escenario */}
+                {/* Clic en fabricante -> navega en la MISMA pestaña a /aliados resaltando ese aliado */}
                 <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
                   <span className="text-xs text-indigo-200 font-medium">
-                    Fabricantes integrados en esta arquitectura (clic para abrir su web oficial):
+                    Fabricantes integrados en esta capa (clic para ver su ficha en Aliados):
                   </span>
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     {activeHeroConsole.allies.map((allyId) => {
                       const allyObj = PARTNERS_DATA.find((p) => p.id === allyId);
                       if (!allyObj) return null;
                       return (
-                        <a
+                        <NavButton
                           key={allyObj.id}
-                          href={allyObj.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={`Visitar sitio oficial de ${allyObj.name} (${allyObj.domain})`}
+                          to="/aliados"
+                          options={{ highlightPartner: allyObj.id }}
+                          title={`Ver integración de ${allyObj.name} en Aliados`}
                           className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all"
                         >
                           <PartnerLogo brand={allyObj.id} inverted className="h-5 w-auto" />
-                        </a>
+                        </NavButton>
                       );
                     })}
                   </div>
@@ -1765,42 +1874,41 @@ export default function App() {
         </div>
       </section>
 
-      {/* MARQUEE CONTINUO DE ALIADOS CON ENLACE DIRECTO A SUS SITIOS WEB OFICIALES */}
+      {/* MARQUEE CONTINUO DE ALIADOS — NAVEGA EN LA MISMA PESTAÑA A /aliados RESALTANDO LA MARCA */}
       <section className="py-8 bg-[#F6F7FC] border-y border-[#E4E7F2] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 flex flex-wrap items-center justify-between gap-2">
           <p
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
             className="text-[11px] font-bold uppercase tracking-widest text-slate-500"
           >
-            ECOSISTEMA GLOBAL DE ALIADOS TECNOLÓGICOS · SITIOS OFICIALES VERIFICADOS
+            ECOSISTEMA GLOBAL DE ALIADOS TECNOLÓGICOS · INTEGRACIÓN CERTIFICADA
           </p>
-          <RouteLink
+          <NavButton
             to="/aliados"
             className="text-xs font-bold text-[#322D86] hover:underline inline-flex items-center gap-1"
           >
-            <span>Abrir directorio dedicado de Aliados</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#F5B400]" />
-          </RouteLink>
+            <span>Explorar catálogo de Aliados</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+          </NavButton>
         </div>
 
         <div className="animate-atom-marquee gap-4 px-4">
           {[...PARTNERS_DATA, ...PARTNERS_DATA].map((partner, idx) => (
-            <a
+            <NavButton
               key={`${partner.id}-${idx}`}
-              href={partner.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`Abrir ${partner.domain} en nueva pestaña`}
+              to="/aliados"
+              options={{ highlightPartner: partner.id }}
+              title={`Ver integración de ${partner.name}`}
               className="group px-6 py-3.5 rounded-2xl bg-white border border-[#E4E7F2] hover:border-[#322D86]/45 flex items-center gap-3 shrink-0 transition-all shadow-sm"
             >
               <PartnerLogo brand={partner.id} className="h-7 w-auto" />
-              <ExternalLink className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#322D86] transition-colors" />
-            </a>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#322D86] transition-colors" />
+            </NavButton>
           ))}
         </div>
       </section>
 
-      {/* INSPIRACIÓN ROCKETBOT: "TRES FRENOS OPERATIVOS QUE HOY LIMITAN SU CRECIMIENTO" */}
+      {/* TRES PROBLEMAS QUE FRENAN TU OPERACIÓN (ESTILO ROCKETBOT) */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-14">
@@ -1814,7 +1922,7 @@ export default function App() {
               style={{ fontFamily: "'Montserrat', sans-serif" }}
               className="text-3xl sm:text-4xl font-black text-slate-950 mt-2 tracking-tight"
             >
-              Tres frenos operativos que hoy limitan su crecimiento
+              Tres problemas que frenan su operación y crecimiento
             </h2>
             <p className="mt-3 text-base text-slate-600">
               Identificamos y eliminamos las fricciones estructurales que encarecen la operación y ponen en riesgo la continuidad del negocio.
@@ -1825,7 +1933,7 @@ export default function App() {
             {[
               {
                 icon: ShieldAlert,
-                tag: 'FRENO 01 · RIESGO DE PARADA',
+                tag: 'PROBLEMA 01 · RIESGO DE PARADA',
                 title: 'Fragilidad en infraestructura crítica',
                 problem:
                   'Servidores envejecidos, redes sin segmentar y respaldos vulnerables que convierten cualquier falla física o ataque en días de inactividad.',
@@ -1836,7 +1944,7 @@ export default function App() {
               },
               {
                 icon: Workflow,
-                tag: 'FRENO 02 · LENTITUD OPERATIVA',
+                tag: 'PROBLEMA 02 · LENTITUD OPERATIVA',
                 title: 'Procesos manuales y silos de datos',
                 problem:
                   'Equipos clave atrapados conciliando hojas de cálculo entre sistemas aislados que frenan cierres financieros, ventas y atención.',
@@ -1847,13 +1955,13 @@ export default function App() {
               },
               {
                 icon: EyeOff,
-                tag: 'FRENO 03 · CEGUERA REACTIVA',
+                tag: 'PROBLEMA 03 · CEGUERA REACTIVA',
                 title: 'Exposición sin observabilidad ni IA gobernada',
                 problem:
                   'Enterarse de las caídas cuando reclama el cliente y usar IA pública sin resguardo sobre información corporativa confidencial.',
                 resolution:
                   'Observabilidad predictiva AIOps full-stack, defensa activa TDR y agentes de IA privados sobre sus propios repositorios.',
-                linkTo: '/soluciones/tecnologia-de-punta',
+                linkTo: '/soluciones/tecnologia-punta',
                 linkLabel: 'Ver Tecnología de Punta',
               },
             ].map((card) => {
@@ -1892,13 +2000,13 @@ export default function App() {
                     </div>
                   </div>
 
-                  <RouteLink
+                  <NavButton
                     to={card.linkTo}
-                    className="mt-6 pt-4 border-t border-[#E4E7F2] inline-flex items-center justify-between text-xs font-extrabold text-[#322D86] hover:text-[#14113B]"
+                    className="mt-6 pt-4 border-t border-[#E4E7F2] w-full inline-flex items-center justify-between text-xs font-extrabold text-[#322D86] hover:text-[#14113B]"
                   >
                     <span>{card.linkLabel}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-                  </RouteLink>
+                    <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+                  </NavButton>
                 </div>
               );
             })}
@@ -1906,7 +2014,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* INSPIRACIÓN ROCKETBOT: "TU OPERACIÓN CONECTADA EN 3 CAPAS TECNOLÓGICAS" */}
+      {/* BENTO GRID DE 5 TARJETAS CON MINI-UI MOCKUPS ESTILO ATOM + CAPAS CONECTADAS */}
       <section className="py-20 lg:py-28 bg-[#F6F7FC] border-y border-[#E4E7F2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
@@ -1915,160 +2023,209 @@ export default function App() {
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
                 className="text-xs font-bold uppercase tracking-widest text-[#322D86]"
               >
-                ARQUITECTURA INTEGRAL POR CAPAS
+                ARQUITECTURA CONECTADA EN 3 CAPAS · SUITE BENTO
               </span>
               <h2
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
                 className="text-3xl sm:text-4xl font-black text-slate-950 mt-2 tracking-tight"
               >
-                Su operación conectada en 3 capas tecnológicas
+                 Cinco capacidades sincronizadas en una sola plataforma
               </h2>
               <p className="mt-2 text-base text-slate-600">
-                Cada línea cuenta con su propia página técnica dedicada con diagramas, entregables y comparadores.
+                Haga clic en cualquier módulo para cargar su arquitectura detallada en esta misma ventana.
               </p>
             </div>
 
-            <RouteLink
+            <NavButton
               to="/soluciones"
               className="self-start lg:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs sm:text-sm font-bold shadow-sm"
             >
-              <span>Abrir vista completa de Soluciones</span>
-              <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-            </RouteLink>
+              <span>Ver catálogo completo de Soluciones</span>
+              <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+            </NavButton>
           </div>
 
-          <div className="space-y-5">
-            {/* Capa 03 */}
-            <div className="rounded-[28px] bg-[#14113B] text-white p-6 sm:p-8 border border-[#2C2675] grid lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-4">
-                <span
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                  className="text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-[#F5B400]/20 text-[#F5B400]"
-                >
-                  CAPA 03 · INTELIGENCIA &amp; GOBERNANZA
-                </span>
-                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl font-black mt-3">
-                  IA Privada, AIOps &amp; Estrategia FinOps
-                </h3>
-                <p className="text-sm text-indigo-200 mt-2 leading-relaxed">
-                  El cerebro ejecutivo: agentes RAG privados, correlación autónoma de incidentes, ciberdefensa TDR y gobierno financiero TI.
-                </p>
-              </div>
-
-              <div className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
-                {[SOLUTIONS_CATALOG[3], SOLUTIONS_CATALOG[0]].map((sol) => (
-                  <RouteLink
-                    key={sol.slug}
-                    to={`/soluciones/${sol.slug}`}
-                    className="group rounded-2xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 p-5 flex flex-col justify-between transition-all"
+          {/* Bento Grid de 5 tarjetas estilo Atom */}
+          <div className="grid lg:grid-cols-12 gap-5">
+            {/* Tarjeta 1 Destacada Oscura: Asimetrix Core (6 cols) */}
+            <div className="lg:col-span-7 rounded-[28px] bg-[#14113B] text-white p-7 sm:p-8 border border-[#2C2675] flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    className="text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-[#F5B400]/20 text-[#F5B400]"
                   >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[10px] font-bold text-[#F5B400]">
-                          {sol.heroKpi}
-                        </span>
-                        <ArrowUpRight className="w-4 h-4 text-indigo-200 group-hover:text-[#F5B400]" />
+                    ✦ ASIMETRIX CORE · ORQUESTACIÓN UNIFICADA
+                  </span>
+                  <span className="text-xs font-bold text-emerald-300">99.98% SLA</span>
+                </div>
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl font-black mt-4">
+                  Un solo plano de control entre su Data Center, la Nube e IA
+                </h3>
+                <p className="text-sm text-indigo-100 mt-2 leading-relaxed">
+                  Unificamos observabilidad AIOps, gobierno de seguridad Zero-Trust y eficiencia FinOps para que dirección de TI tenga visibilidad total en tiempo real.
+                </p>
+
+                {/* Mini-UI Mockup embebido */}
+                <div className="mt-5 rounded-2xl bg-[#0E0C2B] border border-white/10 p-4 grid sm:grid-cols-3 gap-3">
+                  {[
+                    { k: 'CAPA 01 · INFRA HA', v: 'Clusters N+1 Activos', s: 'RPO < 5 min' },
+                    { k: 'CAPA 02 · CLOUD & RPA', v: 'Landing Zones + Bots', s: '-68% ciclo' },
+                    { k: 'CAPA 03 · IA & AIOPS', v: 'OpsRamp + RAG Privado', s: '-82% alertas' },
+                  ].map((m) => (
+                    <div key={m.k} className="rounded-xl bg-white/[0.05] border border-white/10 p-3">
+                      <div style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[9.5px] font-bold text-[#F5B400]">
+                        {m.k}
                       </div>
-                      <h4 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-extrabold mt-2">
-                        {sol.title}
-                      </h4>
-                      <p className="text-xs text-indigo-200 mt-1.5 line-clamp-2">{sol.subtitle}</p>
+                      <div className="text-xs font-extrabold text-white mt-1">{m.v}</div>
+                      <div className="text-[11px] text-emerald-300 mt-0.5">{m.s}</div>
                     </div>
-                    <span className="mt-4 text-xs font-bold text-[#F5B400] inline-flex items-center gap-1">
-                      <span>Abrir página de esta solución</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs text-indigo-200">Comparador interactivo Tradicional vs. Asimetrix 2026</span>
+                <NavButton
+                  to="/core"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-xs font-extrabold"
+                >
+                  <span>Explorar Asimetrix Core</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </NavButton>
+              </div>
+            </div>
+
+            {/* Tarjeta 2: Infraestructura Crítica (5 cols) */}
+            <div className="lg:col-span-5 rounded-[28px] bg-white p-7 border border-[#E4E7F2] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]">
+                    CAPA 01 · DATA CENTER &amp; DRP
+                  </span>
+                  <Server className="w-5 h-5 text-[#322D86]" />
+                </div>
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl font-black text-slate-950 mt-3">
+                  Infraestructura Crítica e Inmutabilidad
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  Servidores HPE, clusters VMware/Red Hat, redes Aruba &amp; Juniper y bóvedas Veeam 3-2-1-1-0.
+                </p>
+
+                {/* Mini-UI Health Mockup */}
+                <div className="mt-4 rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] p-3.5 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+                    <span>Cluster vSphere / RHEL HA</span>
+                    <span className="text-emerald-600">● Balanceado</span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                    <div className="w-[94%] h-full bg-[#322D86] rounded-full" />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>Bóveda Inmutable Veeam</span>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[#322D86] font-bold">
+                      Verificada 100%
                     </span>
-                  </RouteLink>
-                ))}
-              </div>
-            </div>
-
-            {/* Capa 02 */}
-            <div className="rounded-[28px] bg-white p-6 sm:p-8 border border-[#E4E7F2] shadow-sm grid lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5">
-                <span
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                  className="text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]"
-                >
-                  CAPA 02 · AGILIDAD &amp; NUBE
-                </span>
-                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl font-black text-slate-950 mt-3">
-                  Transformación Digital, Multi-Cloud &amp; Automatización
-                </h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                  Orquestación BPM/RPA conectada a su ERP, migración gobernada hacia AWS, Azure y Google Cloud, y analítica ejecutiva en tiempo real.
-                </p>
-              </div>
-              <div className="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] p-5">
-                <div className="space-y-2">
-                  <div className="flex flex-wrap gap-2">
-                    {['Landing Zones Cloud', 'Bots RPA & BPM 24/7', 'Analítica & CRM', 'Seguridad TDR'].map((pill) => (
-                      <span
-                        key={pill}
-                        className="px-3 py-1 rounded-full bg-white border border-[#E4E7F2] text-xs font-bold text-slate-800"
-                      >
-                        {pill}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
-                    {['aws', 'azure', 'google', 'microsoft'].map((b) => (
-                      <PartnerLogo key={b} brand={b} className="h-5 w-auto" />
-                    ))}
                   </div>
                 </div>
-                <RouteLink
-                  to="/soluciones/transformacion-digital"
-                  className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold"
-                >
-                  <span>Abrir solución</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-                </RouteLink>
               </div>
+
+              <NavButton
+                to="/soluciones/infraestructura"
+                className="mt-5 pt-3.5 border-t border-[#E4E7F2] w-full inline-flex items-center justify-between text-xs font-extrabold text-[#322D86]"
+              >
+                <span>Abrir arquitectura de Infraestructura</span>
+                <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+              </NavButton>
             </div>
 
-            {/* Capa 01 */}
-            <div className="rounded-[28px] bg-white p-6 sm:p-8 border border-[#E4E7F2] shadow-sm grid lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5">
-                <span
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                  className="text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]"
-                >
-                  CAPA 01 · BASE &amp; RESILIENCIA
-                </span>
-                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl font-black text-slate-950 mt-3">
-                  Adecuación y Optimización de Infraestructura Crítica
-                </h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                  Cómputo HPE y almacenamiento NVMe, virtualización HA con VMware y Red Hat, redes Aruba y Juniper, y respaldo inmutable Veeam.
-                </p>
-              </div>
-              <div className="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] p-5">
-                <div className="space-y-2">
-                  <div className="flex flex-wrap gap-2">
-                    {['Clusters HA N+1', 'Almacenamiento Flash', 'Redes Zero-Trust', 'Backup Inmutable 3-2-1-1-0'].map((pill) => (
-                      <span
-                        key={pill}
-                        className="px-3 py-1 rounded-full bg-white border border-[#E4E7F2] text-xs font-bold text-slate-800"
-                      >
-                        {pill}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
-                    {['hpe', 'vmware', 'aruba', 'juniper', 'veeam'].map((b) => (
-                      <PartnerLogo key={b} brand={b} className="h-5 w-auto" />
-                    ))}
-                  </div>
+            {/* Tarjeta 3: Transformación Digital & Cloud (4 cols) */}
+            <div className="lg:col-span-4 rounded-[28px] bg-white p-6 sm:p-7 border border-[#E4E7F2] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]">
+                    CAPA 02 · MULTI-CLOUD &amp; RPA
+                  </span>
+                  <Cloud className="w-5 h-5 text-[#322D86]" />
                 </div>
-                <RouteLink
-                  to="/soluciones/infraestructura"
-                  className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold"
-                >
-                  <span>Abrir solución</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-                </RouteLink>
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-lg font-black text-slate-950 mt-3">
+                  Transformación Digital y Automatización
+                </h3>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Landing Zones en AWS, Azure y Google Cloud junto a robots BPM/RPA conectados a su ERP 24/7.
+                </p>
+                <div className="mt-4 rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] p-3 flex flex-wrap gap-1.5">
+                  {['ERP → RPA Sync', 'Landing Zone', 'BigQuery / BI'].map((b) => (
+                    <span key={b} className="px-2.5 py-1 rounded-lg bg-white border border-[#E4E7F2] text-[11px] font-bold text-slate-700">
+                      {b}
+                    </span>
+                  ))}
+                </div>
               </div>
+              <NavButton
+                to="/soluciones/transformacion-digital"
+                className="mt-5 pt-3 border-t border-[#E4E7F2] w-full inline-flex items-center justify-between text-xs font-extrabold text-[#322D86]"
+              >
+                <span>Abrir Transformación Digital</span>
+                <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+              </NavButton>
+            </div>
+
+            {/* Tarjeta 4: Tecnología de Punta IA & AIOps (4 cols) */}
+            <div className="lg:col-span-4 rounded-[28px] bg-white p-6 sm:p-7 border border-[#E4E7F2] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]">
+                    CAPA 03 · IA PRIVADA &amp; TDR
+                  </span>
+                  <Cpu className="w-5 h-5 text-[#322D86]" />
+                </div>
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-lg font-black text-slate-950 mt-3">
+                  Tecnología de Punta, IA &amp; Ciberseguridad
+                </h3>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Agentes RAG sobre repositorios privados sin fuga de datos, OpsRamp AIOps y defensa Zero-Trust.
+                </p>
+                <div className="mt-4 rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] p-3 text-[11px] font-semibold text-slate-700">
+                  <span className="text-emerald-700 font-extrabold">● Tenant Privado:</span> Cifrado extremo &amp; Entra ID
+                </div>
+              </div>
+              <NavButton
+                to="/soluciones/tecnologia-punta"
+                className="mt-5 pt-3 border-t border-[#E4E7F2] w-full inline-flex items-center justify-between text-xs font-extrabold text-[#322D86]"
+              >
+                <span>Abrir Tecnología de Punta</span>
+                <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+              </NavButton>
+            </div>
+
+            {/* Tarjeta 5: Soluciones Estratégicas & FinOps (4 cols) */}
+            <div className="lg:col-span-4 rounded-[28px] bg-white p-6 sm:p-7 border border-[#E4E7F2] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]">
+                    CAPA 03 · FINOPS &amp; ITSM
+                  </span>
+                  <Compass className="w-5 h-5 text-[#322D86]" />
+                </div>
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-lg font-black text-slate-950 mt-3">
+                  Soluciones Estratégicas y Gobernanza
+                </h3>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Plan maestro de arquitectura TI, optimización de licenciamiento y gobierno ITIL con Atlassian.
+                </p>
+                <div className="mt-4 rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] p-3 flex items-center justify-between text-xs font-bold">
+                  <span className="text-slate-600">Ahorro OPEX Objetivo</span>
+                  <span className="text-[#322D86]">-31% auditado</span>
+                </div>
+              </div>
+              <NavButton
+                to="/soluciones/estrategicas"
+                className="mt-5 pt-3 border-t border-[#E4E7F2] w-full inline-flex items-center justify-between text-xs font-extrabold text-[#322D86]"
+              >
+                <span>Abrir Soluciones Estratégicas</span>
+                <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+              </NavButton>
             </div>
           </div>
         </div>
@@ -2083,7 +2240,7 @@ export default function App() {
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
                 className="text-xs font-bold uppercase tracking-widest text-[#322D86]"
               >
-                 ARQUITECTURAS VERTICALES
+                ARQUITECTURAS VERTICALES
               </span>
               <h2
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
@@ -2093,13 +2250,14 @@ export default function App() {
               </h2>
             </div>
 
-            <RouteLink
-              to="/recursos/industrias"
+            <NavButton
+              to="/recursos"
+              options={{ scrollToId: 'sec-industrias' }}
               className="text-xs sm:text-sm font-extrabold text-[#322D86] hover:underline inline-flex items-center gap-1.5"
             >
               <span>Abrir Hub de Industrias y Diagnóstico TI</span>
-              <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-            </RouteLink>
+              <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+            </NavButton>
           </div>
 
           <div className="flex flex-wrap gap-2 mb-8">
@@ -2160,58 +2318,73 @@ export default function App() {
                     const p = PARTNERS_DATA.find((x) => x.id === id);
                     if (!p) return null;
                     return (
-                      <a
+                      <NavButton
                         key={p.id}
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={`Visitar ${p.domain}`}
+                        to="/aliados"
+                        options={{ highlightPartner: p.id }}
+                        title={`Ver integración de ${p.name}`}
                         className="px-3.5 py-2 rounded-xl bg-[#F6F7FC] hover:bg-slate-100 border border-[#E4E7F2] transition-colors"
                       >
                         <PartnerLogo brand={p.id} className="h-5 w-auto" />
-                      </a>
+                      </NavButton>
                     );
                   })}
                 </div>
               </div>
 
               <div className="pt-4 border-t border-[#E4E7F2] flex flex-col gap-2.5">
-                <RouteLink
-                  to="/recursos/diagnostico"
+                <NavButton
+                  to="/recursos"
+                  options={{ scrollToId: 'sec-diagnostico' }}
                   className="w-full py-3.5 px-5 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
                 >
                   <span>Simular diagnóstico para mi sector</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-                </RouteLink>
-                <RouteLink
+                  <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+                </NavButton>
+                <NavButton
                   to="/contacto"
+                  options={{
+                    focusContactForm: true,
+                    prefillDetails: `Consulta de arquitectura vertical para el sector: ${activeIndustry.name}.`,
+                  }}
                   className="w-full py-3 px-5 rounded-full bg-[#F6F7FC] hover:bg-slate-200/60 text-slate-800 border border-[#E4E7F2] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
                 >
-                  <span>Conversar con un arquitecto en Caracas</span>
-                </RouteLink>
+                  <span>Cotizar arquitectura con un especialista</span>
+                </NavButton>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* RESUMEN METODOLOGÍA 01 · 02 · 03 + BANNER EJECUTIVO FINAL */}
+      {/* METODOLOGÍA 01 / 02 / 03 */}
       <section className="py-16 lg:py-20 bg-[#F6F7FC] border-t border-[#E4E7F2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-6 mb-14">
+          <div className="max-w-2xl mb-10">
+            <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase tracking-widest text-[#322D86]">
+              EJECUCIÓN SIN IMPROVISACIONES
+            </span>
+            <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1">
+              Metodología de ingeniería en tres tiempos
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 n: '01',
                 t: 'Diagnóstico & Blueprint',
                 d: 'Evaluamos cargas, riesgos, licenciamiento y SLAs antes de proponer cualquier inversión.',
-                to: '/recursos/diagnostico',
+                to: '/recursos',
+                opts: { scrollToId: 'sec-diagnostico' },
                 cta: 'Abrir Simulador TI',
               },
               {
                 n: '02',
                 t: 'Arquitectura e Integración',
                 d: 'Despliegue certificado junto a marcas globales líderes sin ventanas traumáticas de corte.',
-                to: '/organizacion/metodologia',
+                to: '/organizacion',
+                opts: { scrollToId: 'sec-metodologia' },
                 cta: 'Ver Metodología Completa',
               },
               {
@@ -2219,6 +2392,7 @@ export default function App() {
                 t: 'Operación Continua & NOC',
                 d: 'Acompañamiento desde Caracas con monitoreo predictivo AIOps y soporte gobernado.',
                 to: '/soporte',
+                opts: {},
                 cta: 'Explorar Soporte y SLAs',
               },
             ].map((s) => (
@@ -2232,17 +2406,86 @@ export default function App() {
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 leading-relaxed">{s.d}</p>
                 </div>
-                <RouteLink
+                <NavButton
                   to={s.to}
-                  className="mt-5 pt-3 border-t border-[#E4E7F2] text-xs font-extrabold text-[#322D86] inline-flex items-center justify-between"
+                  options={s.opts}
+                  className="mt-5 pt-3 border-t border-[#E4E7F2] w-full text-xs font-extrabold text-[#322D86] inline-flex items-center justify-between"
                 >
                   <span>{s.cta}</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-                </RouteLink>
+                  <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+                </NavButton>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
+      {/* FAQ EJECUTIVO DE 2 COLUMNAS EN HOME + BANNER CTA EN #14113B */}
+      <section className="py-16 lg:py-24 bg-white border-t border-[#E4E7F2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-start mb-16">
+            <div className="lg:col-span-5 space-y-4">
+              <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase tracking-widest text-[#322D86]">
+                PREGUNTAS FRECUENTES EJECUTIVAS
+              </span>
+              <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950">
+                Respuestas claras para decisiones tecnológicas críticas
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Acompañamos a juntas directivas, gerencias de TI y operaciones en todo el ciclo de transformación e infraestructura.
+              </p>
+
+              <div className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6 space-y-3">
+                <div className="text-sm font-extrabold text-slate-900">¿Desea revisar su arquitectura actual?</div>
+                <p className="text-xs text-slate-600">
+                  Sede Torre Chacao 19-02, Piso 7, Caracas · Lun–Vie 08:30–17:30 VET
+                </p>
+                <NavButton
+                  to="/contacto"
+                  options={{ focusContactForm: true }}
+                  className="w-full py-3 px-4 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold inline-flex items-center justify-center gap-2"
+                >
+                  <span>Agendar evaluación en Contacto</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                </NavButton>
+                <a
+                  href={buildWhatsAppHref('Hola Asimetrix Soluciones Tecnológicas, tengo una consulta sobre arquitectura empresarial.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-slate-50 border border-[#E4E7F2] text-slate-700 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Abrir chat en WhatsApp</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-3">
+              {SUPPORT_FAQS.slice(0, 4).map((faq, idx) => {
+                const open = homeFaqIdx === idx;
+                return (
+                  <div key={faq.q} className="rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setHomeFaqIdx(open ? -1 : idx)}
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
+                    >
+                      <span className="text-sm sm:text-base font-extrabold text-slate-900">{faq.q}</span>
+                      <ChevronDown className={`w-5 h-5 text-[#322D86] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+                    </button>
+                    {open && (
+                      <div className="px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed bg-white border-t border-[#E4E7F2]">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Banner CTA Ejecutivo Final en #14113B */}
           <div className="rounded-[32px] bg-gradient-to-br from-[#14113B] via-[#1D1952] to-[#322D86] text-white p-8 sm:p-14 relative overflow-hidden">
             <div
               className="absolute -right-24 -bottom-24 w-96 h-96 rounded-full blur-3xl opacity-25 pointer-events-none"
@@ -2265,23 +2508,22 @@ export default function App() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-                <RouteLink
+                <NavButton
                   to="/contacto"
+                  options={{ focusContactForm: true }}
                   className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-sm font-extrabold shadow-lg transition-all"
                 >
                   <MapPin className="w-4 h-4" />
-                  <span>Contacto y Mapa Torre Chacao</span>
-                </RouteLink>
-                <button
-                  type="button"
-                  onClick={() =>
-                    openWhatsApp('Hola Asimetrix Soluciones Tecnológicas, deseo coordinar una sesión ejecutiva con ingeniería.')
-                  }
+                  <span>Agendar evaluación en Contacto</span>
+                </NavButton>
+                <NavButton
+                  to="/recursos"
+                  options={{ scrollToId: 'sec-diagnostico' }}
                   className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-bold"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#F5B400]" />
-                  <span>WhatsApp Directo</span>
-                </button>
+                  <Sliders className="w-4 h-4 text-[#F5B400]" />
+                  <span>Simular Diagnóstico TI</span>
+                </NavButton>
               </div>
             </div>
           </div>
@@ -2290,12 +2532,181 @@ export default function App() {
     </>
   );
 
-  // VISTA 2: SUITE DE SOLUCIONES (#/soluciones) O PÁGINA PROFUNDA DE UNA SOLUCIÓN (#/soluciones/:slug)
+  // VISTA 1B: PÁGINA DEDICADA ✦ ASIMETRIX CORE (/core)
+  const renderCorePage = () => {
+    const compareRows = [
+      {
+        layer: 'infra',
+        area: 'Centro de Datos & Respaldos',
+        legacy: 'Servidores aislados y copias de seguridad expuestas en la misma red ante ataques de ransomware.',
+        core: 'Clusters HA N+1 HPE/VMware/RHEL y bóveda Veeam 3-2-1-1-0 criptográficamente inmutable.',
+      },
+      {
+        layer: 'cloud',
+        area: 'Nube & Flujos de Negocio',
+        legacy: 'Crecimiento cloud desordenado sin control de costos y carga manual repetitiva entre sistemas.',
+        core: 'Landing Zones gobernadas con FinOps (-31% gasto ocioso) y robots BPM/RPA operando 24/7.',
+      },
+      {
+        layer: 'ai',
+        area: 'Observabilidad & Adopción de IA',
+        legacy: 'Múltiples pantallas de alertas inconexas y riesgo de fuga documental en chats de IA públicos.',
+        core: 'Correlación autónoma OpsRamp AIOps (-82% ruido) y copilotos RAG en tenants 100% privados.',
+      },
+      {
+        layer: 'gov',
+        area: 'Seguridad & Gobernanza TI',
+        legacy: 'Perímetro tradicional plano y cambios en producción sin trazabilidad ni acuerdos de servicio.',
+        core: 'Microsegmentación Zero-Trust (Aruba, Juniper, Entra ID) y mesa ITIL auditable en Atlassian.',
+      },
+    ].filter((r) => coreCompareLayer === 'all' || r.layer === coreCompareLayer);
+
+    return (
+      <div className="bg-white">
+        <section className="py-16 lg:py-22 bg-[#14113B] text-white relative overflow-hidden">
+          <div
+            className="absolute -right-24 -top-24 w-96 h-96 rounded-full blur-3xl opacity-20 pointer-events-none"
+            style={{ backgroundColor: '#F5B400' }}
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span
+              style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase px-3.5 py-1 rounded-full bg-[#F5B400]/20 text-[#F5B400]"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>✦ ASIMETRIX CORE · ARQUITECTURA DE REFERENCIA 2026</span>
+            </span>
+            <h1 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-3xl sm:text-5xl font-black mt-4 max-w-4xl leading-tight">
+              Gobernanza, observabilidad y resiliencia unificadas de punta a punta
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-indigo-100 max-w-3xl leading-relaxed">
+              Asimetrix Core es nuestro marco de ingeniería para integrar infraestructura local, múltiples nubes, automatización e inteligencia artificial bajo un único modelo operativo seguro y medible.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <NavButton
+                to="/contacto"
+                options={{
+                  focusContactForm: true,
+                  preselectedService: 'Soluciones Estratégicas y Consultoría TI',
+                  prefillDetails: 'Deseo conocer cómo implementar el marco de arquitectura unificada Asimetrix Core.',
+                }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-sm font-extrabold"
+              >
+                <span>Solicitar sesión de arquitectura Core</span>
+                <ArrowRight className="w-4 h-4" />
+              </NavButton>
+              <NavButton
+                to="/recursos"
+                options={{ scrollToId: 'sec-diagnostico' }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-bold"
+              >
+                <span>Evaluar madurez actual en 60s</span>
+              </NavButton>
+            </div>
+          </div>
+        </section>
+
+        {/* Pilares de Asimetrix Core */}
+        <section className="py-16 lg:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid md:grid-cols-4 gap-5 mb-16">
+              {[
+                { icon: Server, t: 'Base Inmutable', d: 'Alta disponibilidad física/virtual y recuperación verificada ante desastres.', to: '/soluciones/infraestructura' },
+                { icon: Cloud, t: 'Nube & Flujo Ágil', d: 'Arquitectura híbrida Multi-Cloud y automatización BPM/RPA sin fricción.', to: '/soluciones/transformacion-digital' },
+                { icon: Cpu, t: 'AIOps & IA Privada', d: 'Detección predictiva OpsRamp y agentes generativos sobre datos aislados.', to: '/soluciones/tecnologia-punta' },
+                { icon: Compass, t: 'Gobierno & FinOps', d: 'Control financiero continuo y trazabilidad ITSM alineada al negocio.', to: '/soluciones/estrategicas' },
+              ].map((p) => {
+                const IconP = p.icon;
+                return (
+                  <div key={p.t} className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="w-11 h-11 rounded-2xl bg-[#322D86] text-[#F5B400] flex items-center justify-center mb-4">
+                        <IconP className="w-5 h-5" />
+                      </div>
+                      <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-lg font-extrabold text-slate-950">
+                        {p.t}
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-2 leading-relaxed">{p.d}</p>
+                    </div>
+                    <NavButton
+                      to={p.to}
+                      className="mt-5 pt-3 border-t border-[#E4E7F2] w-full inline-flex items-center justify-between text-xs font-extrabold text-[#322D86]"
+                    >
+                      <span>Explorar práctica</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                    </NavButton>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Comparador Interactivo Tradicional vs. Asimetrix 2026 */}
+            <div className="rounded-[30px] bg-[#F6F7FC] border border-[#E4E7F2] p-6 sm:p-10">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+                <div>
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
+                    COMPARADOR ARQUITECTÓNICO INTERACTIVO
+                  </span>
+                  <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1">
+                    Operación Tradicional Fragmentada vs. Asimetrix Core 2026
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: 'all', l: 'Todas las capas' },
+                    { id: 'infra', l: 'Infraestructura' },
+                    { id: 'cloud', l: 'Cloud & RPA' },
+                    { id: 'ai', l: 'IA & AIOps' },
+                    { id: 'gov', l: 'Gobernanza' },
+                  ].map((flt) => (
+                    <button
+                      key={flt.id}
+                      type="button"
+                      onClick={() => setCoreCompareLayer(flt.id)}
+                      className={`px-3.5 py-2 rounded-full text-xs font-bold border transition-all ${
+                        coreCompareLayer === flt.id
+                          ? 'bg-[#322D86] text-white border-[#322D86]'
+                          : 'bg-white text-slate-700 border-[#E4E7F2]'
+                      }`}
+                    >
+                      {flt.l}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {compareRows.map((row) => (
+                  <div key={row.area} className="rounded-2xl bg-white border border-[#E4E7F2] p-5 grid lg:grid-cols-12 gap-4 items-center">
+                    <div className="lg:col-span-3">
+                      <span style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-sm font-black text-slate-950">
+                        {row.area}
+                      </span>
+                    </div>
+                    <div className="lg:col-span-4 p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 text-xs text-slate-700">
+                      <strong className="text-rose-700 block mb-1">Esquema Tradicional Reactivo:</strong>
+                      {row.legacy}
+                    </div>
+                    <div className="lg:col-span-5 p-3.5 rounded-xl bg-emerald-50/75 border border-emerald-200 text-xs text-slate-900 font-medium">
+                      <strong className="text-emerald-800 block mb-1">Estándar Asimetrix Core 2026:</strong>
+                      {row.core}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  };
+
+  // VISTA 2: SUITE DE SOLUCIONES (/soluciones) O PÁGINA PROFUNDA DE UNA SOLUCIÓN (/soluciones/:slug)
   const renderSolutionsPage = () => {
-    const slug = route.startsWith('/soluciones/') ? route.replace('/soluciones/', '') : null;
+    const slug = currentPath.startsWith('/soluciones/') ? currentPath.replace('/soluciones/', '') : null;
     const activeSol = slug ? SOLUTIONS_CATALOG.find((s) => s.slug === slug) : null;
 
-    // Vista Resumen de toda la Suite (#/soluciones)
     if (!activeSol) {
       return (
         <section className="py-16 lg:py-24 bg-white">
@@ -2311,7 +2722,7 @@ export default function App() {
                 Suite de Soluciones Tecnológicas 2026
               </h1>
               <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-                Cada práctica de ingeniería de Asimetrix posee arquitectura validada, entregables auditables y respaldo directo de fabricantes globales. Seleccione una línea para abrir su expediente técnico completo.
+                Cada práctica de ingeniería de Asimetrix posee arquitectura validada, entregables auditables y respaldo directo de fabricantes globales. Seleccione una línea para cargar su expediente técnico en pantalla.
               </p>
             </div>
 
@@ -2342,11 +2753,16 @@ export default function App() {
                       <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">{sol.subtitle}</p>
 
                       <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        {sol.capabilities.map((c) => (
-                          <div key={c.id} className="rounded-2xl bg-white border border-[#E4E7F2] p-3">
+                        {sol.capabilities.map((c, cIdx) => (
+                          <NavButton
+                            key={c.id}
+                            to={`/soluciones/${sol.slug}`}
+                            options={{ solutionTab: cIdx }}
+                            className="rounded-2xl bg-white hover:border-[#322D86]/40 border border-[#E4E7F2] p-3 transition-colors"
+                          >
                             <div className="text-xs font-extrabold text-slate-900">{c.tabLabel}</div>
-                            <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">Entregables formales</div>
-                          </div>
+                            <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">Ver entregables →</div>
+                          </NavButton>
                         ))}
                       </div>
                     </div>
@@ -2358,13 +2774,13 @@ export default function App() {
                         ))}
                       </div>
 
-                      <RouteLink
+                      <NavButton
                         to={`/soluciones/${sol.slug}`}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold"
                       >
-                        <span>Abrir expediente de solución</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
-                      </RouteLink>
+                        <span>Explorar solución</span>
+                        <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+                      </NavButton>
                     </div>
                   </div>
                 );
@@ -2375,13 +2791,11 @@ export default function App() {
       );
     }
 
-    // Vista Dedicada Profunda de una Solución Específica (#/soluciones/:slug)
     const activeCap = activeSol.capabilities[solutionSubTab] || activeSol.capabilities[0];
     const IconActive = activeSol.icon;
 
     return (
       <div className="bg-white">
-        {/* Hero de la solución */}
         <section className="py-14 lg:py-20 bg-[#14113B] text-white relative overflow-hidden">
           <div
             className="absolute -right-24 -top-24 w-96 h-96 rounded-full blur-3xl opacity-20 pointer-events-none"
@@ -2410,35 +2824,32 @@ export default function App() {
                 </h1>
                 <p className="mt-4 text-base sm:text-lg text-indigo-100 leading-relaxed">{activeSol.subtitle}</p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <RouteLink
+                  <NavButton
                     to="/contacto"
-                    onClickAfter={() =>
-                      setFormState((prev) => ({
-                        ...prev,
-                        solutionLine: activeSol.title,
-                      }))
-                    }
+                    options={{
+                      preselectedService: activeSol.title,
+                      focusContactForm: true,
+                    }}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-sm font-extrabold"
                   >
-                    <span>Solicitar propuesta de esta línea</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </RouteLink>
-                  <RouteLink
+                    <span>Cotizar arquitectura de esta línea</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </NavButton>
+                  <NavButton
                     to="/soluciones"
                     className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-bold"
                   >
-                    <span>Ver las 4 líneas de solución</span>
-                  </RouteLink>
+                    <span>Ver todas las líneas de solución</span>
+                  </NavButton>
                 </div>
               </div>
 
-              {/* Blueprint SVG interactivo de la solución */}
               <div className="lg:col-span-5 rounded-3xl bg-[#0E0C2B] border border-white/15 p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <IconActive className="w-5 h-5 text-[#F5B400]" />
                     <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold text-indigo-200">
-                      BLUEPRINT DE ARQUITECTURA
+                      FLUJO TÉCNICO DE ARQUITECTURA
                     </span>
                   </div>
                   <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">
@@ -2464,7 +2875,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Sub-capacidades interactivas (Cero muros de texto) */}
         <section className="py-16 lg:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap gap-2 mb-8">
@@ -2504,7 +2914,7 @@ export default function App() {
               <div className="lg:col-span-7 rounded-3xl bg-white border border-[#E4E7F2] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
                 <div>
                   <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[11px] font-bold uppercase text-emerald-700">
-                    Entregables Formales Auditables
+                    Entregables Ejecutivos Auditables
                   </span>
                   <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl font-black text-slate-950 mt-1 mb-4">
                     Qué recibe su organización en {activeCap.tabLabel}
@@ -2519,33 +2929,45 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E4E7F2]">
-                  <span className="text-xs font-bold text-slate-500 block mb-3">
-                    Fabricantes integrados (clic para visitar su sitio oficial):
-                  </span>
-                  <div className="flex flex-wrap items-center gap-3">
-                    {activeSol.allies.map((allyId) => {
-                      const p = PARTNERS_DATA.find((x) => x.id === allyId);
-                      if (!p) return null;
-                      return (
-                        <a
-                          key={p.id}
-                          href={p.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F6F7FC] hover:bg-slate-100 border border-[#E4E7F2]"
-                        >
-                          <PartnerLogo brand={p.id} className="h-5 w-auto" />
-                          <ExternalLink className="w-3 h-3 text-slate-400" />
-                        </a>
-                      );
-                    })}
+                <div className="mt-6 pt-5 border-t border-[#E4E7F2] flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <span className="text-xs font-bold text-slate-500 block mb-2.5">
+                      Fabricantes integrados (clic para ver ficha en Aliados):
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {activeSol.allies.map((allyId) => {
+                        const p = PARTNERS_DATA.find((x) => x.id === allyId);
+                        if (!p) return null;
+                        return (
+                          <NavButton
+                            key={p.id}
+                            to="/aliados"
+                            options={{ highlightPartner: p.id }}
+                            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F6F7FC] hover:bg-slate-100 border border-[#E4E7F2]"
+                          >
+                            <PartnerLogo brand={p.id} className="h-5 w-auto" />
+                          </NavButton>
+                        );
+                      })}
+                    </div>
                   </div>
+
+                  <NavButton
+                    to="/contacto"
+                    options={{
+                      preselectedService: activeSol.title,
+                      prefillDetails: `Interés específico en capacidad: ${activeCap.tabLabel} (${activeSol.shortTitle}).`,
+                      focusContactForm: true,
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold"
+                  >
+                    <span>Agendar evaluación de {activeCap.tabLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                  </NavButton>
                 </div>
               </div>
             </div>
 
-            {/* Comparador Visual: Tradicional vs. Asimetrix 2026 */}
             <div className="mt-14 rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6 sm:p-8">
               <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl sm:text-2xl font-black text-slate-950 mb-5">
                 Comparativa Operativa: Esquema Tradicional vs. Estándar Asimetrix 2026
@@ -2569,7 +2991,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Roadmap en 4 fases */}
             <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {activeSol.phases.map((ph) => (
                 <div key={ph.step} className="rounded-3xl bg-white border border-[#E4E7F2] p-6">
@@ -2589,194 +3010,243 @@ export default function App() {
     );
   };
 
-  // VISTA 3: PÁGINA DEDICADA DE ALIADOS TECNOLÓGICOS (#/aliados)
-  // CERO mención al número 13 y TODOS los enlaces directos a los sitios oficiales
-  const renderPartnersPage = () => (
-    <div className="bg-white">
-      <section className="py-14 lg:py-20 bg-[#14113B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span
-            style={{ fontFamily: "'JetBrains Mono', monospace" }}
-            className="text-xs font-bold uppercase tracking-widest text-[#F5B400]"
-          >
-            ECOSISTEMA GLOBAL DE ALIADOS
-          </span>
-          <h1 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-3xl sm:text-5xl font-black mt-2 max-w-4xl">
-            Nuestros Aliados Tecnológicos de Clase Mundial
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-indigo-100 max-w-3xl leading-relaxed">
-            Trabajamos directamente con los fabricantes líderes de infraestructura, nube, virtualización, redes, observabilidad y ciber-resiliencia. Explore cada marca y acceda en un clic a su portal corporativo oficial.
-          </p>
-        </div>
-      </section>
+  // VISTA 3: PÁGINA DEDICADA DE ALIADOS TECNOLÓGICOS (/aliados)
+  // CERO mención al número 13. Enlace secundario explícito "Visitar web oficial ↗"
+  const renderPartnersPage = () => {
+    const highlightedObj = highlightedPartnerId
+      ? PARTNERS_DATA.find((p) => p.id === highlightedPartnerId)
+      : null;
 
-      <section className="py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Buscador + Filtros de categoría (sin conteos numéricos) */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
-            <div className="flex flex-wrap gap-2">
-              {[
-                'Todos',
-                'Nube & Productividad',
-                'Infraestructura & Redes',
-                'Virtualización & Linux',
-                'Observabilidad, Respaldo & Gobernanza',
-              ].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setPartnerFilter(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold border transition-all ${
-                    partnerFilter === cat
-                      ? 'bg-[#322D86] text-white border-[#322D86] shadow-sm'
-                      : 'bg-[#F6F7FC] text-slate-700 border-[#E4E7F2] hover:border-[#322D86]/40'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            <div className="relative w-full lg:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={partnerSearch}
-                onChange={(e) => setPartnerSearch(e.target.value)}
-                placeholder="Buscar fabricante o dominio..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#322D86] focus:bg-white"
-              />
-            </div>
+    return (
+      <div className="bg-white">
+        <section className="py-14 lg:py-20 bg-[#14113B] text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span
+              style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              className="text-xs font-bold uppercase tracking-widest text-[#F5B400]"
+            >
+              ECOSISTEMA GLOBAL DE ALIADOS
+            </span>
+            <h1 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-3xl sm:text-5xl font-black mt-2 max-w-4xl">
+              Nuestros Aliados Tecnológicos de Clase Mundial
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-indigo-100 max-w-3xl leading-relaxed">
+              Integramos localmente en Venezuela las plataformas líderes de infraestructura, nube, virtualización, redes, observabilidad y ciber-resiliencia. Filtre por especialidad, cotice integración con Asimetrix o visite el portal oficial de cada fabricante.
+            </p>
           </div>
+        </section>
 
-          {/* Grilla Bento de Marcas Aliadas con enlace directo oficial */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPartners.map((partner) => (
-              <div
-                key={partner.id}
-                className="rounded-[26px] bg-white border border-[#E4E7F2] hover:border-[#322D86]/50 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-all"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E4E7F2]">
-                    <a
-                      href={partner.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`Ir a ${partner.domain}`}
-                      className="hover:opacity-85 transition-opacity"
-                    >
-                      <PartnerLogo brand={partner.id} className="h-8 w-auto" />
-                    </a>
-                    <span
-                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                      className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]"
-                    >
-                      {partner.tier}
-                    </span>
+        <section className="py-14 lg:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {highlightedObj && (
+              <div className="mb-8 rounded-2xl bg-[#F6F7FC] border-2 border-[#322D86] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="px-4 py-2 rounded-xl bg-white border border-[#E4E7F2]">
+                    <PartnerLogo brand={highlightedObj.id} className="h-7 w-auto" />
                   </div>
-
-                  <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-extrabold text-slate-950">
-                    {partner.name}
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{partner.role}</p>
-
-                  <div className="mt-4 space-y-1.5">
-                    {partner.useCases.map((uc) => (
-                      <div key={uc} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>{uc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <a
-                  href={partner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 pt-4 border-t border-[#E4E7F2] flex items-center justify-between text-xs font-extrabold text-[#322D86] hover:text-[#14113B] group"
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-[#F5B400]" />
-                    <span>Visitar sitio oficial ({partner.domain})</span>
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-[#322D86] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
-              </div>
-            ))}
-          </div>
-
-          {/* Arquitecturas de Referencia Multi-Vendor */}
-          <div className="mt-16 rounded-[30px] bg-[#F6F7FC] border border-[#E4E7F2] p-7 sm:p-10">
-            <div className="max-w-2xl mb-8">
-              <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
-                SINERGIA TECNOLÓGICA
-              </span>
-              <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1">
-                Arquitecturas de Referencia Multi-Marca
-              </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Combinamos lo mejor de cada fabricante en stacks probados para máxima compatibilidad y soporte empresarial.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-5">
-              {[
-                {
-                  title: 'Data Center Híbrido Inmutable',
-                  desc: 'Cómputo HPE + Virtualización VMware/Red Hat + Bóveda Veeam sincronizada hacia Azure o AWS.',
-                  brands: ['hpe', 'vmware', 'redhat', 'veeam'],
-                },
-                {
-                  title: 'Campus Corporativo Zero-Trust',
-                  desc: 'Núcleo de red Juniper + Wi-Fi empresarial HPE Aruba + Identidad condicional Microsoft Entra ID.',
-                  brands: ['juniper', 'aruba', 'microsoft', 'hp'],
-                },
-                {
-                  title: 'Operación Autónoma AIOps & IA',
-                  desc: 'Observabilidad OpsRamp + Mesa ITSM Atlassian + Analítica e IA privada en Google Cloud y Azure.',
-                  brands: ['opsramp', 'atlassian', 'google', 'azure'],
-                },
-              ].map((arch) => (
-                <div key={arch.title} className="rounded-2xl bg-white border border-[#E4E7F2] p-6 flex flex-col justify-between">
                   <div>
-                    <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-extrabold text-slate-950">
-                      {arch.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-2 leading-relaxed">{arch.desc}</p>
-                  </div>
-                  <div className="mt-5 pt-4 border-t border-[#E4E7F2] flex flex-wrap items-center gap-3">
-                    {arch.brands.map((b) => {
-                      const p = PARTNERS_DATA.find((x) => x.id === b);
-                      return (
-                        <a key={b} href={p?.url} target="_blank" rel="noopener noreferrer" title={`Abrir ${p?.domain}`}>
-                          <PartnerLogo brand={b} className="h-5 w-auto" />
-                        </a>
-                      );
-                    })}
+                    <div className="text-xs font-extrabold uppercase text-[#322D86]">
+                      Fabricante seleccionado · {highlightedObj.category}
+                    </div>
+                    <div className="text-sm font-bold text-slate-900">
+                      {highlightedObj.name} — {highlightedObj.role}
+                    </div>
                   </div>
                 </div>
-              ))}
+                <button
+                  type="button"
+                  onClick={() => setHighlightedPartnerId(null)}
+                  className="px-3.5 py-1.5 rounded-full bg-white border border-[#E4E7F2] text-xs font-bold text-slate-600 hover:text-slate-900"
+                >
+                  Quitar resaltado
+                </button>
+              </div>
+            )}
+
+            {/* Filtros sin salir de la pestaña y sin contadores numéricos */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Todos',
+                  'Nube & Productividad',
+                  'Infraestructura & Redes',
+                  'Virtualización & Linux',
+                  'Observabilidad, Respaldo & Gobernanza',
+                ].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedPartnerCategory(cat)}
+                    className={`px-4 py-2 rounded-full text-xs font-bold border transition-all ${
+                      selectedPartnerCategory === cat
+                        ? 'bg-[#322D86] text-white border-[#322D86] shadow-sm'
+                        : 'bg-[#F6F7FC] text-slate-700 border-[#E4E7F2] hover:border-[#322D86]/40'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full lg:w-72">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={partnerSearch}
+                  onChange={(e) => setPartnerSearch(e.target.value)}
+                  placeholder="Buscar fabricante o especialidad..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#322D86] focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredPartners.map((partner) => {
+                const isHighlighted = partner.id === highlightedPartnerId;
+                return (
+                  <div
+                    key={partner.id}
+                    className={`rounded-[26px] bg-white border p-6 flex flex-col justify-between transition-all ${
+                      isHighlighted
+                        ? 'border-2 border-[#322D86] ring-4 ring-[#F5B400]/25 shadow-lg'
+                        : 'border-[#E4E7F2] hover:border-[#322D86]/50 shadow-sm hover:shadow-md'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E4E7F2]">
+                        <PartnerLogo brand={partner.id} className="h-8 w-auto" />
+                        <span
+                          style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                          className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#F6F7FC] border border-[#E4E7F2] text-[#322D86]"
+                        >
+                          {partner.tier}
+                        </span>
+                      </div>
+
+                      <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-extrabold text-slate-950">
+                        {partner.name}
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{partner.role}</p>
+
+                      <div className="mt-4 space-y-1.5">
+                        {partner.useCases.map((uc) => (
+                          <div key={uc} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span>{uc}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Acción Primaria (MISMA PESTAÑA -> /contacto) + Acción Secundaria Explícita (Web Oficial ↗) */}
+                    <div className="mt-6 pt-4 border-t border-[#E4E7F2] flex flex-wrap items-center justify-between gap-2">
+                      <NavButton
+                        to="/contacto"
+                        options={{
+                          focusContactForm: true,
+                          prefillDetails: `Requiero asesoría e integración local con tecnología ${partner.name} (${partner.tier}).`,
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold transition-colors"
+                      >
+                        <span>Cotizar integración</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                      </NavButton>
+
+                      <a
+                        href={partner.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-[#322D86] transition-colors"
+                      >
+                        <span>Visitar web oficial</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-[#F5B400]" />
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Arquitecturas Multi-Marca */}
+            <div className="mt-16 rounded-[30px] bg-[#F6F7FC] border border-[#E4E7F2] p-7 sm:p-10">
+              <div className="max-w-2xl mb-8">
+                <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
+                  SINERGIA TECNOLÓGICA
+                </span>
+                <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1">
+                  Arquitecturas de Referencia Multi-Marca
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Combinamos lo mejor de cada fabricante en stacks probados para máxima compatibilidad y soporte empresarial.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-5">
+                {[
+                  {
+                    title: 'Data Center Híbrido Inmutable',
+                    desc: 'Cómputo HPE + Virtualización VMware/Red Hat + Bóveda Veeam sincronizada hacia Azure o AWS.',
+                    brands: ['hpe', 'vmware', 'redhat', 'veeam'],
+                  },
+                  {
+                    title: 'Campus Corporativo Zero-Trust',
+                    desc: 'Núcleo de red Juniper + Wi-Fi empresarial HPE Aruba + Identidad condicional Microsoft Entra ID.',
+                    brands: ['juniper', 'aruba', 'microsoft', 'hp'],
+                  },
+                  {
+                    title: 'Operación Autónoma AIOps & IA',
+                    desc: 'Observabilidad OpsRamp + Mesa ITSM Atlassian + Analítica e IA privada en Google Cloud y Azure.',
+                    brands: ['opsramp', 'atlassian', 'google', 'azure'],
+                  },
+                ].map((arch) => (
+                  <div key={arch.title} className="rounded-2xl bg-white border border-[#E4E7F2] p-6 flex flex-col justify-between">
+                    <div>
+                      <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-extrabold text-slate-950">
+                        {arch.title}
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-2 leading-relaxed">{arch.desc}</p>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-[#E4E7F2] flex flex-wrap items-center gap-3">
+                      {arch.brands.map((b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => {
+                            setSelectedPartnerCategory('Todos');
+                            setPartnerSearch('');
+                            setHighlightedPartnerId(b);
+                            window.scrollTo({ top: 260, behavior: 'smooth' });
+                          }}
+                          title="Resaltar fabricante en el catálogo"
+                          className="hover:opacity-80 transition-opacity"
+                        >
+                          <PartnerLogo brand={b} className="h-5 w-auto" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
-  );
+        </section>
+      </div>
+    );
+  };
 
-  // VISTA 4: CENTRO DE RECURSOS EJECUTIVOS (#/recursos)
+  // VISTA 4: CENTRO DE RECURSOS EJECUTIVOS (/recursos) + GUÍAS EN MODAL MISMA PESTAÑA
   const renderResourcesPage = () => (
     <div className="bg-white">
       <section className="py-14 lg:py-20 bg-[#14113B] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase tracking-widest text-[#F5B400]">
-            HERRAMIENTAS PARA DIRECTORES DE TI &amp; FINANZAS
+            HERRAMIENTAS PARA CIOs, DIRECTORES DE TI &amp; FINANZAS
           </span>
           <h1 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-3xl sm:text-5xl font-black mt-2">
-            Centro de Recursos y Diagnóstico Ejecutivo
+            Centro de Recursos, Guías y Diagnóstico TI
           </h1>
           <p className="mt-3 text-base sm:text-lg text-indigo-100 max-w-3xl">
-            Evalúe en tiempo real la madurez de su operación, explore arquitecturas por sector industrial y estime el impacto financiero de modernizar su plataforma.
+            Evalúe en 3 pasos la madurez de su operación, lea nuestras guías ejecutivas de arquitectura sin salir de esta ventana y simule el impacto económico de modernizar su plataforma.
           </p>
         </div>
       </section>
@@ -2788,7 +3258,7 @@ export default function App() {
             <div className="lg:col-span-6 space-y-5">
               <div>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
-                  01 · SIMULADOR DE ARQUITECTURA EN 60 SEGUNDOS
+                  01 · SIMULADOR DE MADUREZ Y ARQUITECTURA EN 3 PASOS
                 </span>
                 <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1">
                   Diagnóstico Rápido de Prioridad Tecnológica
@@ -2797,7 +3267,7 @@ export default function App() {
 
               <div>
                 <label className="block text-xs font-extrabold uppercase text-slate-600 mb-2">
-                  Prioridad Estratégica Principal
+                  Paso 1 · Prioridad Estratégica Principal
                 </label>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {[
@@ -2824,7 +3294,7 @@ export default function App() {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase text-slate-600 mb-2">Entorno Actual</label>
+                  <label className="block text-xs font-extrabold uppercase text-slate-600 mb-2">Paso 2 · Entorno Actual</label>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       { id: 'onprem', l: '100% Local' },
@@ -2846,7 +3316,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase text-slate-600 mb-2">Escala Operativa</label>
+                  <label className="block text-xs font-extrabold uppercase text-slate-600 mb-2">Paso 3 · Escala Operativa</label>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       { id: 'crecimiento', l: '1-3 Sedes' },
@@ -2885,54 +3355,101 @@ export default function App() {
               <p className="text-sm text-indigo-100 leading-relaxed">{diagnosticRecommendation.summary}</p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                {diagnosticRecommendation.allies.map((b) => {
-                  const p = PARTNERS_DATA.find((x) => x.id === b);
-                  return (
-                    <a
-                      key={b}
-                      href={p?.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20"
-                    >
-                      <PartnerLogo brand={b} inverted className="h-5 w-auto" />
-                    </a>
-                  );
-                })}
+                {diagnosticRecommendation.allies.map((b) => (
+                  <NavButton
+                    key={b}
+                    to="/aliados"
+                    options={{ highlightPartner: b }}
+                    className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20"
+                  >
+                    <PartnerLogo brand={b} inverted className="h-5 w-auto" />
+                  </NavButton>
+                ))}
               </div>
 
+              {/* Ambos botones navegan en la MISMA pestaña */}
               <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
-                <RouteLink
+                <NavButton
                   to={diagnosticRecommendation.route}
-                  className="flex-1 py-3 px-4 rounded-full bg-[#F5B400] text-[#14113B] text-xs font-extrabold text-center inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 py-3 px-4 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-xs font-extrabold text-center inline-flex items-center justify-center gap-1.5"
                 >
                   <span>Ver arquitectura recomendada</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </RouteLink>
-                <button
-                  type="button"
-                  onClick={() =>
-                    openWhatsApp(
-                      `Hola Asimetrix, realicé el diagnóstico web (${diagnosticRecommendation.title} · Entorno: ${diagEnv} · Escala: ${diagScale}) y deseo agendar una evaluación.`
-                    )
-                  }
+                  <ArrowRight className="w-4 h-4" />
+                </NavButton>
+                <NavButton
+                  to="/contacto"
+                  options={{
+                    preselectedService: diagnosticRecommendation.solutionName,
+                    prefillDetails: `Diagnóstico TI completado: ${diagnosticRecommendation.title} (Entorno: ${diagEnv}, Escala: ${diagScale}). Solicito sesión con especialista.`,
+                    focusContactForm: true,
+                  }}
                   className="py-3 px-5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#F5B400]" />
-                  <span>Enviar diagnóstico a Ingeniería</span>
-                </button>
+                  <span>Agendar evaluación con este resultado</span>
+                </NavButton>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Evaluador CFO / Director TI: Modernizar vs. Mantener */}
-      <section id="sec-modernizar" className="py-16 bg-[#F6F7FC] border-y border-[#E4E7F2] scroll-mt-24">
+      {/* 2. Guías Ejecutivas para CIOs y Gerentes (Lectura en Modal en la misma pestaña) */}
+      <section id="sec-guias" className="py-16 bg-[#F6F7FC] border-y border-[#E4E7F2] scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
             <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
-              02 · EVALUADOR FINANCIERO CFO &amp; TI
+              02 · BIBLIOTECA EJECUTIVA B2B
+            </span>
+            <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1">
+              Guías de Arquitectura para CIOs y Gerentes de TI
+            </h2>
+            <p className="text-sm text-slate-600 mt-1">
+              Abra cada documento técnico directamente en pantalla sin descargas forzadas ni pestañas externas.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {EXECUTIVE_GUIDES.map((guide) => (
+              <div
+                key={guide.id}
+                className="rounded-3xl bg-white border border-[#E4E7F2] p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#322D86]/45 transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#F6F7FC] text-[#322D86]">
+                      {guide.tag}
+                    </span>
+                    <span className="text-[11px] text-slate-400 font-semibold">{guide.readTime}</span>
+                  </div>
+                  <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-lg font-extrabold text-slate-950 leading-snug">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">{guide.summary}</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveGuideModal(guide)}
+                  className="mt-6 pt-4 border-t border-[#E4E7F2] w-full inline-flex items-center justify-between text-xs font-extrabold text-[#322D86] hover:text-[#14113B]"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <BookOpen className="w-4 h-4 text-[#F5B400]" />
+                    <span>Leer guía ejecutiva aquí</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#322D86]" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Evaluador Financiero CFO & TI */}
+      <section id="sec-modernizar" className="py-16 bg-white border-b border-[#E4E7F2] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
+              03 · EVALUADOR FINANCIERO CFO &amp; TI
             </span>
             <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1">
               Simulador: Costo de Mantener Deuda Técnica vs. Modernizar
@@ -2940,7 +3457,7 @@ export default function App() {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 rounded-3xl bg-white border border-[#E4E7F2] p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-6 rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6 sm:p-8 space-y-6">
               <div>
                 <div className="flex justify-between text-xs font-bold mb-2">
                   <span>Servidores / Cargas Críticas Activas</span>
@@ -2996,7 +3513,7 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-6 grid sm:grid-cols-3 gap-4">
-              <div className="rounded-3xl bg-white border border-[#E4E7F2] p-6">
+              <div className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6">
                 <span className="text-xs font-bold text-slate-500">Riesgo Anual Mitigado (HA/DRP)</span>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-2xl font-black text-slate-950 mt-2">
                   ${tcoSimulation.annualRiskExposure.toLocaleString()}
@@ -3004,7 +3521,7 @@ export default function App() {
                 <p className="text-[11px] text-emerald-700 font-semibold mt-2">Protección ante caídas y ransomware</p>
               </div>
 
-              <div className="rounded-3xl bg-white border border-[#E4E7F2] p-6">
+              <div className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6">
                 <span className="text-xs font-bold text-slate-500">Productividad Recuperada</span>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-2xl font-black text-[#322D86] mt-2">
                   ${tcoSimulation.annualAutomationRecovery.toLocaleString()}
@@ -3024,11 +3541,11 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. Hub de Industrias */}
+      {/* 4. Hub de Industrias */}
       <section id="sec-industrias" className="py-16 lg:py-20 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
-            03 · BLUEPRINTS SECTORIALES
+            04 · BLUEPRINTS SECTORIALES
           </span>
           <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mt-1 mb-8">
             Matriz Completa de Soluciones por Industria
@@ -3056,8 +3573,18 @@ export default function App() {
                       ))}
                     </ul>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-[#E4E7F2] text-[11px] font-bold text-[#322D86]">
-                    Meta operativa: {ind.kpi}
+                  <div className="mt-5 pt-4 border-t border-[#E4E7F2] flex items-center justify-between">
+                    <span className="text-[11px] font-bold text-[#322D86]">{ind.kpi}</span>
+                    <NavButton
+                      to="/contacto"
+                      options={{
+                        focusContactForm: true,
+                        prefillDetails: `Consulta de solución vertical para ${ind.name}.`,
+                      }}
+                      className="text-xs font-extrabold text-[#322D86] hover:underline"
+                    >
+                      Consultar →
+                    </NavButton>
                   </div>
                 </div>
               );
@@ -3065,186 +3592,349 @@ export default function App() {
           </div>
         </div>
       </section>
-    </div>
-  );
 
-  // VISTA 5: CENTRO DE SOPORTE, CONTINUIDAD, SLAs Y FAQs (#/soporte)
-  const renderSupportPage = () => (
-    <div className="bg-white">
-      <section className="py-14 lg:py-20 bg-[#14113B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase tracking-widest text-[#F5B400]">
-            CONTINUIDAD OPERATIVA &amp; ACOMPAÑAMIENTO
-          </span>
-          <h1 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-3xl sm:text-5xl font-black mt-2">
-            Centro de Soporte, NOC Caracas y SLAs
-          </h1>
-          <p className="mt-3 text-base sm:text-lg text-indigo-100 max-w-3xl">
-            No dejamos su operación sola después del despliegue. Gobernamos la disponibilidad, seguridad y evolución continua de su plataforma con métricas auditables.
-          </p>
-        </div>
-      </section>
-
-      {/* Protocolo de Respuesta en 4 Etapas */}
-      <section id="sec-continuidad" className="py-16 scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mb-8">
-            Protocolo de Respuesta ante Eventos Críticos
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              { step: '01 · Telemetría', title: 'Detección Temprana AIOps', desc: 'Sensores OpsRamp identifican degradación de latencia, disco o red antes de afectar usuarios.' },
-              { step: '02 · Triage ITSM', title: 'Apertura & Clasificación', desc: 'Registro trazable en Jira Service Management con asignación inmediata a especialista certificado.' },
-              { step: '03 · Contención', title: 'Remediación & Failover', desc: 'Ejecución de playbooks validados, aislamiento preventivo o conmutación de alta disponibilidad.' },
-              { step: '04 · Post-Mortem', title: 'Causa Raíz & Blindaje', desc: 'Informe ejecutivo RCA y ajuste definitivo de arquitectura para evitar recurrencia.' },
-            ].map((p) => (
-              <div key={p.step} className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6">
-                <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold text-[#322D86]">
-                  {p.step}
+      {/* Modal Interno de Lectura de Guía Ejecutiva (Misma Pestaña) */}
+      {activeGuideModal && (
+        <div
+          onClick={() => setActiveGuideModal(null)}
+          className="fixed inset-0 z-[90] bg-[#14113B]/70 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl rounded-[30px] bg-white border border-[#E4E7F2] shadow-2xl p-6 sm:p-8 max-h-[86vh] overflow-y-auto"
+          >
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E4E7F2]">
+              <div>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[11px] font-bold text-[#322D86]">
+                  {activeGuideModal.tag} · {activeGuideModal.readTime}
                 </span>
-                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-extrabold text-slate-950 mt-2">
-                  {p.title}
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl sm:text-2xl font-black text-slate-950 mt-1">
+                  {activeGuideModal.title}
                 </h3>
-                <p className="text-xs text-slate-600 mt-2 leading-relaxed">{p.desc}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Modelos de SLA */}
-      <section id="sec-sla" className="py-16 bg-[#F6F7FC] border-y border-[#E4E7F2] scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mb-8">
-            Esquemas de Acompañamiento y Acuerdos de Servicio (SLA)
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                tier: 'ESQUEMA BASE',
-                name: 'Soporte Consultivo Horario Hábil',
-                hours: 'Lun–Vie · 08:30 – 17:30 VET',
-                items: ['Mesa de ayuda ITSM estructurada', 'Actualizaciones programadas de parches y firmware', 'Revisión trimestral de salud de plataforma'],
-                featured: false,
-              },
-              {
-                tier: 'ESQUEMA CORPORATIVO',
-                name: 'Continuidad & Observabilidad Proactiva',
-                hours: 'Monitoreo AIOps 24/7 + Ingeniería Caracas',
-                items: ['Alertamiento predictivo OpsRamp full-stack', 'Verificación periódica de respaldos inmutables Veeam', 'Comité mensual de capacidad y optimización FinOps'],
-                featured: true,
-              },
-              {
-                tier: 'MISIÓN CRÍTICA',
-                name: 'Operación Dedicada Multi-Vendor',
-                hours: 'Cobertura Crítica 24/7/365',
-                items: ['Arquitecto líder asignado a su cuenta', 'Simulacros semestrales de recuperación ante desastres (DRP)', 'Escalamiento directo con soporte oficial de fabricantes'],
-                featured: false,
-              },
-            ].map((m) => (
-              <div
-                key={m.name}
-                className={`rounded-3xl p-7 border flex flex-col justify-between ${
-                  m.featured
-                    ? 'bg-[#14113B] text-white border-[#2E297A] shadow-xl'
-                    : 'bg-white text-slate-900 border-[#E4E7F2]'
-                }`}
-              >
-                <div>
-                  <span
-                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                    className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${
-                      m.featured ? 'bg-[#F5B400] text-[#14113B]' : 'bg-[#F6F7FC] text-[#322D86]'
-                    }`}
-                  >
-                    {m.tier}
-                  </span>
-                  <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl font-black mt-3">
-                    {m.name}
-                  </h3>
-                  <div className={`text-xs font-bold mt-1 ${m.featured ? 'text-[#F5B400]' : 'text-[#322D86]'}`}>
-                    {m.hours}
-                  </div>
-                  <ul className="mt-5 space-y-2.5">
-                    {m.items.map((it) => (
-                      <li key={it} className={`text-xs flex items-start gap-2 ${m.featured ? 'text-indigo-100' : 'text-slate-600'}`}>
-                        <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${m.featured ? 'text-[#F5B400]' : 'text-emerald-600'}`} />
-                        <span>{it}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <RouteLink
-                  to="/contacto"
-                  className={`mt-7 py-3 px-5 rounded-full text-xs font-extrabold text-center ${
-                    m.featured
-                      ? 'bg-[#F5B400] text-[#14113B] hover:bg-[#E0A300]'
-                      : 'bg-[#322D86] text-white hover:bg-[#26216B]'
-                  }`}
-                >
-                  Dimensionar este acuerdo SLA
-                </RouteLink>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Preguntas Frecuentes Ejecutivas */}
-      <section id="sec-faqs" className="py-16 lg:py-20 scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
-              PREGUNTAS FRECUENTES
-            </span>
-            <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950">
-               Claridad técnica y comercial desde el primer día
-            </h2>
-            <div className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6 space-y-3">
-              <div className="text-sm font-extrabold text-slate-900">Escalamiento directo con Ingeniería</div>
-              <p className="text-xs text-slate-600">
-                Torre Chacao 19-02, Piso 7, Caracas · Lun–Vie 08:30–17:30 VET
-              </p>
               <button
                 type="button"
-                onClick={() => openWhatsApp('Hola Asimetrix, requiero asistencia o información sobre soporte empresarial.')}
-                className="w-full py-3 px-4 rounded-full bg-[#322D86] text-white text-xs font-bold inline-flex items-center justify-center gap-2"
+                onClick={() => setActiveGuideModal(null)}
+                className="p-2 rounded-full bg-[#F6F7FC] hover:bg-slate-200 text-slate-700"
               >
-                <MessageSquare className="w-4 h-4 text-[#F5B400]" />
-                <span>WhatsApp Ingeniería (+58 424-271-2180)</span>
+                <X className="w-4 h-4" />
               </button>
             </div>
-          </div>
 
-          <div className="lg:col-span-7 space-y-3">
-            {SUPPORT_FAQS.map((item, idx) => {
-              const isOpen = openFaqIdx === idx;
-              return (
-                <div key={item.q} className="rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
-                  >
-                    <span className="text-sm sm:text-base font-extrabold text-slate-900">{item.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#322D86] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed bg-white border-t border-[#E4E7F2]">
-                      {item.a}
-                    </div>
-                  )}
+            <div className="py-5 space-y-4">
+              {activeGuideModal.sections.map((sec) => (
+                <div key={sec.heading} className="rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] p-4">
+                  <h4 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-sm font-extrabold text-slate-950">
+                    {sec.heading}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">{sec.body}</p>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+
+            <div className="pt-4 border-t border-[#E4E7F2] flex flex-wrap items-center justify-between gap-3">
+              <NavButton
+                to={activeGuideModal.recommendedPath}
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#322D86] hover:underline"
+              >
+                <span>Ir a {activeGuideModal.recommendedSolution}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+              </NavButton>
+
+              <NavButton
+                to="/contacto"
+                options={{
+                  preselectedService: activeGuideModal.recommendedSolution,
+                  prefillDetails: `Solicito asesoría ejecutiva basada en la guía: "${activeGuideModal.title}".`,
+                  focusContactForm: true,
+                }}
+                className="px-5 py-2.5 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <span>Aplicar en mi empresa</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+              </NavButton>
+            </div>
           </div>
         </div>
-      </section>
+      )}
     </div>
   );
 
-  // VISTA 6: PÁGINA DEDICADA DE NUESTRA ORGANIZACIÓN (#/organizacion)
+  // VISTA 5: CENTRO DE SOPORTE, TRIAJE INTERACTIVO NOC, SLAs Y FAQs (/soporte)
+  const renderSupportPage = () => {
+    const triageData = {
+      p1: {
+        badge: 'SEVERIDAD CRÍTICA P1 · PRODUCCIÓN DETENIDA',
+        sla: 'Respuesta inicial < 15 min · Contención inmediata',
+        action: 'Activación simultánea de ingeniero líder de guardia, aislamiento preventivo de red/nodos y protocolo de failover HA o restauración Veeam.',
+      },
+      p2: {
+        badge: 'SEVERIDAD ALTA P2 · DEGRADACIÓN PARCIAL',
+        sla: 'Respuesta inicial < 45 min · Diagnóstico AIOps',
+        action: 'Correlación de telemetría OpsRamp para identificar cuellos de botella en almacenamiento, enlaces WAN o consumo anómalo en nube.',
+      },
+      p3: {
+        badge: 'CAMBIO PROGRAMADO P3 · VENTANA CONTROLADA',
+        sla: 'Planificación ITIL en Jira Service Management',
+        action: 'Ejecución de actualizaciones de firmware, parches de seguridad o ampliación de capacidad con plan documentado de rollback.',
+      },
+    }[supportTriageLevel];
+
+    return (
+      <div className="bg-white">
+        <section className="py-14 lg:py-20 bg-[#14113B] text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase tracking-widest text-[#F5B400]">
+              CONTINUIDAD OPERATIVA &amp; ACOMPAÑAMIENTO
+            </span>
+            <h1 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-3xl sm:text-5xl font-black mt-2">
+              Centro de Soporte, NOC Caracas y SLAs
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-indigo-100 max-w-3xl">
+              No dejamos su operación sola después del despliegue. Gobernamos la disponibilidad, seguridad y evolución continua de su plataforma con métricas auditables.
+            </p>
+          </div>
+        </section>
+
+        {/* Protocolo NOC + Triaje Interactivo en la misma pestaña */}
+        <section id="sec-continuidad" className="py-16 scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mb-8">
+              Flujo de Respuesta NOC en 4 Etapas
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+              {[
+                { step: '01 · Telemetría', title: 'Detección Temprana AIOps', desc: 'Sensores OpsRamp identifican degradación de latencia, disco o red antes de afectar usuarios.' },
+                { step: '02 · Triage ITSM', title: 'Apertura & Clasificación', desc: 'Registro trazable en Jira Service Management con asignación inmediata a especialista certificado.' },
+                { step: '03 · Contención', title: 'Remediación & Failover', desc: 'Ejecución de playbooks validados, aislamiento preventivo o conmutación de alta disponibilidad.' },
+                { step: '04 · Post-Mortem', title: 'Causa Raíz & Blindaje', desc: 'Informe ejecutivo RCA y ajuste definitivo de arquitectura para evitar recurrencia.' },
+              ].map((p) => (
+                <div key={p.step} className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6">
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold text-[#322D86]">
+                    {p.step}
+                  </span>
+                  <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-extrabold text-slate-950 mt-2">
+                    {p.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Simulador de Triaje NOC en la misma pestaña */}
+            <div className="rounded-[28px] bg-[#14113B] text-white p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-5 space-y-3">
+                <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[11px] font-bold text-[#F5B400]">
+                  TRIAJE INTERACTIVO DE INCIDENTES
+                </span>
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl font-black">
+                  Simule nuestro protocolo según el nivel de urgencia
+                </h3>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {[
+                    { id: 'p1', l: 'Crítico P1' },
+                    { id: 'p2', l: 'Degradación P2' },
+                    { id: 'p3', l: 'Cambio P3' },
+                  ].map((lvl) => (
+                    <button
+                      key={lvl.id}
+                      type="button"
+                      onClick={() => setSupportTriageLevel(lvl.id)}
+                      className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all ${
+                        supportTriageLevel === lvl.id
+                          ? 'bg-[#F5B400] text-[#14113B]'
+                          : 'bg-white/10 text-white hover:bg-white/20'
+                      }`}
+                    >
+                      {lvl.l}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 rounded-2xl bg-[#0E0C2B] border border-white/10 p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-[11px] font-bold text-[#F5B400]">
+                    {triageData.badge}
+                  </span>
+                  <span className="text-xs font-bold text-emerald-300">{triageData.sla}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-indigo-100 leading-relaxed">{triageData.action}</p>
+                <div className="pt-2 flex flex-wrap gap-2.5">
+                  <NavButton
+                    to="/contacto"
+                    options={{
+                      focusContactForm: true,
+                      prefillDetails: `Solicitud de mesa de soporte / contrato SLA (${triageData.badge}).`,
+                    }}
+                    className="px-4 py-2 rounded-full bg-[#F5B400] text-[#14113B] text-xs font-extrabold inline-flex items-center gap-1.5"
+                  >
+                    <span>Registrar requerimiento en Contacto</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </NavButton>
+                  <a
+                    href={buildWhatsAppHref('Hola Asimetrix, requiero asistencia de la mesa de soporte e ingeniería.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  >
+                    <span>Abrir chat en WhatsApp</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#F5B400]" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Modelos de SLA */}
+        <section id="sec-sla" className="py-16 bg-[#F6F7FC] border-y border-[#E4E7F2] scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950 mb-8">
+              Esquemas de Acompañamiento y Acuerdos de Servicio (SLA)
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                {
+                  tier: 'ESQUEMA BASE',
+                  name: 'Soporte Consultivo Horario Hábil',
+                  hours: 'Lun–Vie · 08:30 – 17:30 VET',
+                  items: ['Mesa de ayuda ITSM estructurada', 'Actualizaciones programadas de parches y firmware', 'Revisión trimestral de salud de plataforma'],
+                  featured: false,
+                },
+                {
+                  tier: 'ESQUEMA CORPORATIVO',
+                  name: 'Continuidad & Observabilidad Proactiva',
+                  hours: 'Monitoreo AIOps 24/7 + Ingeniería Caracas',
+                  items: ['Alertamiento predictivo OpsRamp full-stack', 'Verificación periódica de respaldos inmutables Veeam', 'Comité mensual de capacidad y optimización FinOps'],
+                  featured: true,
+                },
+                {
+                  tier: 'MISIÓN CRÍTICA',
+                  name: 'Operación Dedicada Multi-Vendor',
+                  hours: 'Cobertura Crítica 24/7/365',
+                  items: ['Arquitecto líder asignado a su cuenta', 'Simulacros semestrales de recuperación ante desastres (DRP)', 'Escalamiento directo con soporte oficial de fabricantes'],
+                  featured: false,
+                },
+              ].map((m) => (
+                <div
+                  key={m.name}
+                  className={`rounded-3xl p-7 border flex flex-col justify-between ${
+                    m.featured
+                      ? 'bg-[#14113B] text-white border-[#2E297A] shadow-xl'
+                      : 'bg-white text-slate-900 border-[#E4E7F2]'
+                  }`}
+                >
+                  <div>
+                    <span
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                      className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${
+                        m.featured ? 'bg-[#F5B400] text-[#14113B]' : 'bg-[#F6F7FC] text-[#322D86]'
+                      }`}
+                    >
+                      {m.tier}
+                    </span>
+                    <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl font-black mt-3">
+                      {m.name}
+                    </h3>
+                    <div className={`text-xs font-bold mt-1 ${m.featured ? 'text-[#F5B400]' : 'text-[#322D86]'}`}>
+                      {m.hours}
+                    </div>
+                    <ul className="mt-5 space-y-2.5">
+                      {m.items.map((it) => (
+                        <li key={it} className={`text-xs flex items-start gap-2 ${m.featured ? 'text-indigo-100' : 'text-slate-600'}`}>
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${m.featured ? 'text-[#F5B400]' : 'text-emerald-600'}`} />
+                          <span>{it}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <NavButton
+                    to="/contacto"
+                    options={{
+                      focusContactForm: true,
+                      prefillDetails: `Deseo dimensionar el esquema de soporte SLA: ${m.name}.`,
+                    }}
+                    className={`mt-7 py-3 px-5 rounded-full text-xs font-extrabold text-center ${
+                      m.featured
+                        ? 'bg-[#F5B400] text-[#14113B] hover:bg-[#E0A300]'
+                        : 'bg-[#322D86] text-white hover:bg-[#26216B]'
+                    }`}
+                  >
+                    Dimensionar este acuerdo SLA
+                  </NavButton>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Preguntas Frecuentes Ejecutivas */}
+        <section id="sec-faqs" className="py-16 lg:py-20 scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold uppercase text-[#322D86]">
+                PREGUNTAS FRECUENTES
+              </span>
+              <h2 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-2xl sm:text-3xl font-black text-slate-950">
+                Claridad técnica y comercial desde el primer día
+              </h2>
+              <div className="rounded-3xl bg-[#F6F7FC] border border-[#E4E7F2] p-6 space-y-3">
+                <div className="text-sm font-extrabold text-slate-900">Escalamiento con Ingeniería</div>
+                <p className="text-xs text-slate-600">
+                  Torre Chacao 19-02, Piso 7, Caracas · Lun–Vie 08:30–17:30 VET
+                </p>
+                <NavButton
+                  to="/contacto"
+                  options={{ focusContactForm: true }}
+                  className="w-full py-3 px-4 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs font-bold inline-flex items-center justify-center gap-2"
+                >
+                  <span>Ir al formulario ejecutivo</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                </NavButton>
+                <a
+                  href={buildWhatsAppHref('Hola Asimetrix, requiero información sobre soporte empresarial (+58 424-271-2180).')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-4 rounded-full bg-white border border-[#E4E7F2] text-slate-800 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Abrir chat en WhatsApp</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-3">
+              {SUPPORT_FAQS.map((item, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <div key={item.q} className="rounded-2xl bg-[#F6F7FC] border border-[#E4E7F2] overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
+                    >
+                      <span className="text-sm sm:text-base font-extrabold text-slate-900">{item.q}</span>
+                      <ChevronDown className={`w-5 h-5 text-[#322D86] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed bg-white border-t border-[#E4E7F2]">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  };
+
+  // VISTA 6: PÁGINA DEDICADA DE NUESTRA ORGANIZACIÓN (/organizacion)
   const renderOrganizationPage = () => (
     <div className="bg-white">
       <section className="py-14 lg:py-20 bg-[#14113B] text-white">
@@ -3367,12 +4057,33 @@ export default function App() {
               </div>
             ))}
           </div>
+
+          <div className="mt-12 rounded-3xl bg-[#14113B] text-white p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace" }} className="text-xs font-bold text-[#F5B400]">
+                PRESENCIA EJECUTIVA EN CARACAS
+              </span>
+              <h3 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-xl sm:text-2xl font-black mt-1">
+                Visítenos en Torre Chacao, Piso 7
+              </h3>
+              <p className="text-xs sm:text-sm text-indigo-100 mt-1">
+                Av. Francisco de Miranda, Municipio Chacao · Lun–Vie 08:30–17:30 VET
+              </p>
+            </div>
+            <NavButton
+              to="/contacto"
+              className="px-6 py-3.5 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shrink-0"
+            >
+              <MapPin className="w-4 h-4" />
+              <span>Ver ubicación y agendar reunión</span>
+            </NavButton>
+          </div>
         </div>
       </section>
     </div>
   );
 
-  // VISTA 7: CONTACTO EJECUTIVO & GOOGLE MAPS COMMAND CENTER (#/contacto)
+  // VISTA 7: CONTACTO EJECUTIVO & GOOGLE MAPS COMMAND CENTER (/contacto)
   const renderContactPage = () => (
     <div className="bg-white">
       <section className="py-12 lg:py-16 bg-[#14113B] text-white">
@@ -3499,7 +4210,7 @@ export default function App() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#322D86] hover:bg-[#26216B] text-white text-xs sm:text-sm font-bold shrink-0"
                   >
-                    <span>Abrir ruta en Google Maps</span>
+                    <span>Trazar ruta externa en Google Maps</span>
                     <ExternalLink className="w-4 h-4 text-[#F5B400]" />
                   </a>
                 </div>
@@ -3530,7 +4241,7 @@ export default function App() {
                         BRIEF LISTO · {briefReady.code}
                       </div>
                       <p className="text-slate-700 mt-1">
-                        Envíe su solicitud ahora por su canal corporativo preferido:
+                        Copie el resumen o despáchelo por su canal corporativo preferido:
                       </p>
                     </div>
 
@@ -3542,19 +4253,6 @@ export default function App() {
                       <div><strong>Alcance:</strong> {briefReady.details}</div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openWhatsApp(
-                          `*Solicitud Corporativa Asimetrix (${briefReady.code})*\n• Modalidad: ${briefReady.meetingMode}\n• Contacto: ${briefReady.fullName} (${briefReady.company})\n• Correo: ${briefReady.email}\n• Línea: ${briefReady.solutionLine}\n• Detalle: ${briefReady.details}`
-                        )
-                      }
-                      className="w-full py-3.5 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
-                    >
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Despachar por WhatsApp (+58 424-271-2180)</span>
-                    </button>
-
                     <a
                       href={`mailto:contacto@asimetrixtech.com?subject=${encodeURIComponent(
                         `[${briefReady.code}] ${briefReady.meetingMode} - ${briefReady.company}`
@@ -3564,7 +4262,20 @@ export default function App() {
                       className="w-full py-3.5 px-5 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
                     >
                       <Mail className="w-4 h-4 text-[#F5B400]" />
-                      <span>Enviar a contacto@asimetrixtech.com</span>
+                      <span>Enviar por correo a contacto@asimetrixtech.com</span>
+                    </a>
+
+                    <a
+                      href={buildWhatsAppHref(
+                        `*Solicitud Corporativa Asimetrix (${briefReady.code})*\n• Modalidad: ${briefReady.meetingMode}\n• Contacto: ${briefReady.fullName} (${briefReady.company})\n• Correo: ${briefReady.email}\n• Línea: ${briefReady.solutionLine}\n• Detalle: ${briefReady.details}`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3.5 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                      <span>Abrir chat en WhatsApp (+58 424-271-2180)</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
 
                     <button
@@ -3670,16 +4381,29 @@ export default function App() {
                   </form>
                 )}
 
-                <div className="mt-5 pt-4 border-t border-[#E4E7F2] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard('contacto@asimetrixtech.com', 'Correo')}
-                    className="inline-flex items-center gap-1.5 font-bold text-[#322D86] hover:underline"
+                <div className="mt-5 pt-4 border-t border-[#E4E7F2] space-y-2.5 text-xs text-slate-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard('contacto@asimetrixtech.com', 'Correo')}
+                      className="inline-flex items-center gap-1.5 font-bold text-[#322D86] hover:underline"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>contacto@asimetrixtech.com</span>
+                    </button>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>+58 (424) 271-2180</span>
+                  </div>
+
+                  <a
+                    href={buildWhatsAppHref('Hola Asimetrix Soluciones Tecnológicas, deseo coordinar una sesión con un especialista.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#F6F7FC] hover:bg-slate-100 border border-[#E4E7F2] text-slate-700 font-bold inline-flex items-center justify-center gap-1.5"
                   >
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>contacto@asimetrixtech.com</span>
-                  </button>
-                  <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>+58- (424) 271-2180</span>
+                    <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Abrir chat en WhatsApp</span>
+                    <ExternalLink className="w-3 h-3 text-slate-400" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -3781,28 +4505,31 @@ export default function App() {
 
       {/* ====================================================================
           2. NAVBAR FLOTANTE CON SENIORITY VISUAL "WOW" + 5 MEGA-MENÚS EN VIVO
+             100% BOTONES INTERNOS EN LA MISMA PESTAÑA (CERO target="_blank")
       ==================================================================== */}
       <header
         onMouseLeave={scheduleCloseMegaMenu}
         className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-[#E4E7F2]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-          {/* Logo principal -> navega a Inicio (#/) */}
-          <RouteLink to="/" sameTab className="focus:outline-none shrink-0">
+          {/* Logo principal -> navega a Inicio (/) en la misma pestaña */}
+          <NavButton to="/" className="focus:outline-none shrink-0">
             <AsimetrixLogo size="sm" />
-          </RouteLink>
+          </NavButton>
 
-          {/* Píldora Central de Navegación con Micro-Iconos + Asimetrix Core Pill */}
+          {/* Píldora Central de Navegación con Micro-Iconos + ✦ Asimetrix Core */}
           <nav className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#F6F7FC]/90 border border-[#E4E7F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-            {/* Píldora Destacada Iridescente: ✦ Asimetrix Core */}
-            <RouteLink
-              to="/recursos/diagnostico"
-              onClickAfter={() => setActiveMega(null)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#14113B] via-[#322D86] to-[#14113B] text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition-all mr-1"
+            <NavButton
+              to="/core"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm transition-all mr-1 ${
+                activeSectionKey === 'core'
+                  ? 'bg-[#F5B400] text-[#14113B]'
+                  : 'bg-gradient-to-r from-[#14113B] via-[#322D86] to-[#14113B] text-white hover:opacity-95'
+              }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#F5B400]" />
+              <Sparkles className={`w-3.5 h-3.5 ${activeSectionKey === 'core' ? 'text-[#14113B]' : 'text-[#F5B400]'}`} />
               <span>Asimetrix Core</span>
-            </RouteLink>
+            </NavButton>
 
             {[
               { key: 'soluciones', label: 'Soluciones', to: '/soluciones', icon: Layers, hasMega: true },
@@ -3822,7 +4549,7 @@ export default function App() {
                   onMouseEnter={() => (navItem.hasMega ? openMegaMenu(navItem.key) : setActiveMega(null))}
                   className="relative"
                 >
-                  <RouteLink
+                  <NavButton
                     to={navItem.to}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs xl:text-[13px] font-bold transition-all ${
                       isCurrent || isMegaOpen
@@ -3839,13 +4566,13 @@ export default function App() {
                         }`}
                       />
                     )}
-                  </RouteLink>
+                  </NavButton>
                 </div>
               );
             })}
           </nav>
 
-          {/* Cluster Derecho: Spotlight ⌘K + CTA Principal con insignia Ámbar */}
+          {/* Cluster Derecho: Spotlight ⌘K + CTA Principal (navega a /contacto en la MISMA pestaña) */}
           <div className="hidden sm:flex items-center gap-2">
             <button
               type="button"
@@ -3859,15 +4586,16 @@ export default function App() {
               </span>
             </button>
 
-            <RouteLink
+            <NavButton
               to="/contacto"
+              options={{ focusContactForm: true }}
               className="inline-flex items-center gap-2 pl-4 pr-2.5 py-2 rounded-full bg-[#322D86] hover:bg-[#26216B] text-white text-xs sm:text-[13px] font-extrabold shadow-[0_12px_25px_-8px_rgba(50,45,134,0.55)] transition-all"
             >
-              <span>Hablar con Ingeniería</span>
+              <span>Hablar con un especialista</span>
               <span className="w-6 h-6 rounded-full bg-[#F5B400] text-[#14113B] flex items-center justify-center">
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </span>
-            </RouteLink>
+            </NavButton>
           </div>
 
           {/* Controles Móvil */}
@@ -3892,7 +4620,7 @@ export default function App() {
         </div>
 
         {/* ==================================================================
-            PUENTE HOVER + LOS 5 MEGA-MENÚS BENTO CON WIDGETS EN VIVO (#14113B)
+            LOS 5 MEGA-MENÚS BENTO CON WIDGETS EN VIVO (#14113B) — MISMA PESTAÑA
         ================================================================== */}
         {activeMega && (
           <div
@@ -3902,14 +4630,14 @@ export default function App() {
           >
             <div className="max-w-7xl mx-auto px-6">
               <div className="rounded-[28px] bg-white border border-[#E4E7F2] shadow-[0_32px_80px_-20px_rgba(20,17,59,0.25)] p-6 overflow-hidden">
-                {/* 1. MEGA-MENÚ SOLUCIONES + LIVE SVG NEURAL TOPOLOGY WIDGET */}
+                {/* 1. MEGA-MENÚ SOLUCIONES */}
                 {activeMega === 'soluciones' && (
                   <div className="grid grid-cols-12 gap-6">
                     <div className="col-span-8 grid grid-cols-2 gap-3.5">
                       {SOLUTIONS_CATALOG.map((sol) => {
                         const IconS = sol.icon;
                         return (
-                          <RouteLink
+                          <NavButton
                             key={sol.slug}
                             to={`/soluciones/${sol.slug}`}
                             className="group p-4 rounded-2xl bg-[#F6F7FC]/70 hover:bg-[#F6F7FC] border border-transparent hover:border-[#322D86]/30 transition-all flex flex-col justify-between"
@@ -3921,7 +4649,7 @@ export default function App() {
                                 </div>
                                 <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-white border border-[#E4E7F2] text-[#322D86]">
                                   <span>{sol.heroKpi}</span>
-                                  <ArrowUpRight className="w-3 h-3 text-[#F5B400]" />
+                                  <ChevronRight className="w-3 h-3 text-[#F5B400]" />
                                 </span>
                               </div>
                               <div
@@ -3934,14 +4662,13 @@ export default function App() {
                             </div>
                             <div className="mt-3 pt-2.5 border-t border-[#E4E7F2] flex items-center justify-between text-[11px] font-bold text-[#322D86]">
                               <span>{sol.layerTag}</span>
-                              <span>Abrir página ↗</span>
+                              <span>Ver solución →</span>
                             </div>
-                          </RouteLink>
+                          </NavButton>
                         );
                       })}
                     </div>
 
-                    {/* Widget Visual Derecho: Live SVG Neural Topology Card */}
                     <div className="col-span-4 rounded-3xl bg-[#14113B] text-white p-5 flex flex-col justify-between relative overflow-hidden">
                       <div>
                         <div className="flex items-center justify-between">
@@ -3960,7 +4687,6 @@ export default function App() {
                           Topología Multi-Capa en Vivo
                         </h4>
 
-                        {/* Diagrama SVG Neural Animado */}
                         <div className="mt-3 rounded-2xl bg-[#0E0C2B] border border-white/10 p-3">
                           <svg viewBox="0 0 280 120" className="w-full h-28" fill="none">
                             <path d="M45 30 L140 60 L235 30 M45 90 L140 60 L235 90" stroke="rgba(255,255,255,0.18)" strokeWidth="1.6" />
@@ -3989,18 +4715,18 @@ export default function App() {
                         </div>
                       </div>
 
-                      <RouteLink
-                        to="/soluciones"
+                      <NavButton
+                        to="/core"
                         className="mt-4 py-2.5 px-4 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
                       >
-                        <span>Ver Suite Completa de Soluciones</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </RouteLink>
+                        <span>Explorar arquitectura Core</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </NavButton>
                     </div>
                   </div>
                 )}
 
-                {/* 2. MEGA-MENÚ ALIADOS (CERO MENCIÓN A 13 + CONSTELACIÓN INTERACTIVA CON SITIOS OFICIALES) */}
+                {/* 2. MEGA-MENÚ ALIADOS — NAVEGA EN LA MISMA PESTAÑA A /aliados RESALTANDO MARCA O CATEGORÍA */}
                 {activeMega === 'aliados' && (
                   <div className="grid grid-cols-12 gap-6">
                     <div className="col-span-7 space-y-3">
@@ -4010,117 +4736,112 @@ export default function App() {
                       <div className="grid grid-cols-2 gap-3">
                         {[
                           {
-                            to: '/aliados/cloud',
+                            cat: 'Nube & Productividad',
                             title: 'Nube, Datos & Productividad',
-                            desc: 'AWS, Microsoft, Microsoft Azure y Google.',
+                            desc: 'AWS, Microsoft, Microsoft Azure y Google Cloud.',
                           },
                           {
-                            to: '/aliados/infraestructura',
+                            cat: 'Infraestructura & Redes',
                             title: 'Infraestructura Crítica & Redes',
                             desc: 'HPE, HPE Aruba Networking, Juniper Networks y HP.',
                           },
                           {
-                            to: '/aliados/virtualizacion',
+                            cat: 'Virtualización & Linux',
                             title: 'Virtualización, Linux & Contenedores',
                             desc: 'VMware y Red Hat Enterprise / OpenShift.',
                           },
                           {
-                            to: '/aliados/aiops',
+                            cat: 'Observabilidad, Respaldo & Gobernanza',
                             title: 'Observabilidad, Respaldo & Gobernanza',
                             desc: 'OpsRamp, Veeam y Atlassian.',
                           },
-                        ].map((cat) => (
-                          <RouteLink
-                            key={cat.to}
-                            to={cat.to}
+                        ].map((item) => (
+                          <NavButton
+                            key={item.cat}
+                            to="/aliados"
+                            options={{ partnerCategory: item.cat }}
                             className="group p-4 rounded-2xl bg-[#F6F7FC] hover:bg-white border border-[#E4E7F2] hover:border-[#322D86]/40 transition-all"
                           >
                             <div className="flex items-center justify-between">
                               <span className="text-sm font-extrabold text-slate-950 group-hover:text-[#322D86]">
-                                {cat.title}
+                                {item.title}
                               </span>
-                              <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
+                              <ArrowRight className="w-4 h-4 text-[#F5B400]" />
                             </div>
-                            <p className="text-xs text-slate-500 mt-1">{cat.desc}</p>
-                          </RouteLink>
+                            <p className="text-xs text-slate-500 mt-1">{item.desc}</p>
+                          </NavButton>
                         ))}
                       </div>
-                      <RouteLink
+                      <NavButton
                         to="/aliados"
                         className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#322D86] pt-1 hover:underline"
                       >
-                        <span>Abrir página dedicada de Nuestros Aliados Tecnológicos</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#F5B400]" />
-                      </RouteLink>
+                        <span>Ver catálogo completo de Nuestros Aliados Tecnológicos</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                      </NavButton>
                     </div>
 
-                    {/* Widget Derecho: Interactive Partner Constellation Card (sitios oficiales) */}
                     <div className="col-span-5 rounded-3xl bg-[#14113B] text-white p-5 flex flex-col justify-between">
                       <div>
                         <span
                           style={{ fontFamily: "'JetBrains Mono', monospace" }}
                           className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-[#F5B400]/20 text-[#F5B400]"
                         >
-                          ACCESO DIRECTO A SITIOS OFICIALES
+                          CONSTELACIÓN MULTI-VENDOR
                         </span>
                         <h4 style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-base font-black mt-2.5">
-                          Constelación de Fabricantes Líderes
+                          Integración Local Certificada
                         </h4>
                         <p className="text-xs text-indigo-200 mt-1">
-                          Haga clic en cualquier marca para abrir su portal oficial global:
+                          Seleccione una marca para inspeccionar su ficha técnica en Aliados:
                         </p>
 
                         <div className="mt-3.5 grid grid-cols-4 gap-2">
-                          {['hpe', 'aws', 'microsoft', 'vmware', 'redhat', 'veeam', 'google', 'aruba'].map((id) => {
-                            const p = PARTNERS_DATA.find((x) => x.id === id);
-                            return (
-                              <a
-                                key={id}
-                                href={p?.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title={`Abrir ${p?.domain}`}
-                                className="h-11 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center px-2 transition-all"
-                              >
-                                <PartnerLogo brand={id} inverted className="h-5 w-auto" />
-                              </a>
-                            );
-                          })}
+                          {['hpe', 'aws', 'microsoft', 'vmware', 'redhat', 'veeam', 'google', 'aruba'].map((id) => (
+                            <NavButton
+                              key={id}
+                              to="/aliados"
+                              options={{ highlightPartner: id }}
+                              className="h-11 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center px-2 transition-all"
+                            >
+                              <PartnerLogo brand={id} inverted className="h-5 w-auto" />
+                            </NavButton>
+                          ))}
                         </div>
                       </div>
 
-                      <RouteLink
+                      <NavButton
                         to="/aliados"
                         className="mt-4 py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
                       >
                         <span>Explorar todas las marcas aliadas</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#F5B400]" />
-                      </RouteLink>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                      </NavButton>
                     </div>
                   </div>
                 )}
 
-                {/* 3. MEGA-MENÚ RECURSOS + ANIMATED READINESS GAUGE WIDGET */}
+                {/* 3. MEGA-MENÚ RECURSOS */}
                 {activeMega === 'recursos' && (
                   <div className="grid grid-cols-12 gap-6">
                     <div className="col-span-8 grid grid-cols-3 gap-3.5">
                       {[
                         {
-                          to: '/recursos/diagnostico',
+                          scrollId: 'sec-diagnostico',
                           icon: Sliders,
                           tag: 'INTERACTIVO',
                           title: 'Simulador de Diagnóstico TI',
                           desc: 'Obtenga en 3 pasos su hoja de ruta tecnológica y stack sugerido.',
                         },
                         {
-                          to: '/recursos/industrias',
-                          icon: Landmark,
-                          tag: 'SECTORIAL',
-                          title: 'Hub de Industrias',
-                          desc: 'Arquitecturas para Banca, Seguros, Retail, Manufactura y Telecom.',
+                          scrollId: 'sec-guias',
+                          icon: BookOpen,
+                          tag: 'GUÍAS CIO',
+                          title: 'Guías Ejecutivas de Arquitectura',
+                          desc: 'Lectura inmediata sobre DRP Inmutable, FinOps Multi-Cloud e IA Privada.',
                         },
                         {
-                          to: '/recursos/modernizar',
+                          scrollId: 'sec-modernizar',
                           icon: TrendingUp,
                           tag: 'FINOPS & CFO',
                           title: 'Modernizar vs. Mantener',
@@ -4129,9 +4850,10 @@ export default function App() {
                       ].map((r) => {
                         const IconR = r.icon;
                         return (
-                          <RouteLink
-                            key={r.to}
-                            to={r.to}
+                          <NavButton
+                            key={r.scrollId}
+                            to="/recursos"
+                            options={{ scrollToId: r.scrollId }}
                             className="group p-4 rounded-2xl bg-[#F6F7FC] hover:bg-white border border-[#E4E7F2] hover:border-[#322D86]/40 transition-all flex flex-col justify-between"
                           >
                             <div>
@@ -4147,15 +4869,14 @@ export default function App() {
                               <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{r.desc}</p>
                             </div>
                             <span className="mt-4 text-xs font-extrabold text-[#322D86] inline-flex items-center gap-1">
-                              <span>Abrir herramienta</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                              <span>Abrir recurso</span>
+                              <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
                             </span>
-                          </RouteLink>
+                          </NavButton>
                         );
                       })}
                     </div>
 
-                    {/* Widget Derecho: Animated SVG Readiness Gauge */}
                     <div className="col-span-4 rounded-3xl bg-[#14113B] text-white p-5 flex flex-col justify-between">
                       <div className="flex items-center gap-4">
                         <svg viewBox="0 0 84 84" className="w-20 h-20 shrink-0">
@@ -4189,36 +4910,37 @@ export default function App() {
                         </div>
                       </div>
 
-                      <RouteLink
-                        to="/recursos/diagnostico"
+                      <NavButton
+                        to="/recursos"
+                        options={{ scrollToId: 'sec-diagnostico' }}
                         className="mt-4 py-2.5 px-4 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
                       >
                         <span>Evaluar mi operación en 60s</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </RouteLink>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </NavButton>
                     </div>
                   </div>
                 )}
 
-                {/* 4. MEGA-MENÚ SOPORTE + LIVE NOC TELEMETRY WAVEFORM WIDGET */}
+                {/* 4. MEGA-MENÚ SOPORTE — MISMA PESTAÑA */}
                 {activeMega === 'soporte' && (
                   <div className="grid grid-cols-12 gap-6">
                     <div className="col-span-8 grid grid-cols-3 gap-3.5">
                       {[
                         {
-                          to: '/soporte/continuidad',
+                          scrollId: 'sec-continuidad',
                           icon: Activity,
-                          title: 'Centro de Continuidad & NOC',
-                          desc: 'Protocolo en 4 etapas para detección predictiva, contención y failover.',
+                          title: 'Centro de Continuidad & Triaje NOC',
+                          desc: 'Protocolo en 4 etapas y simulador de respuesta por severidad.',
                         },
                         {
-                          to: '/soporte/sla',
+                          scrollId: 'sec-sla',
                           icon: FileCheck2,
                           title: 'Modelos de SLA & Operación',
                           desc: 'Acuerdos escalonados desde horario hábil hasta cobertura crítica 24/7.',
                         },
                         {
-                          to: '/soporte/faqs',
+                          scrollId: 'sec-faqs',
                           icon: HelpCircle,
                           title: 'Preguntas Frecuentes B2B',
                           desc: 'Respuestas claras sobre migraciones, privacidad IA y soporte multi-sede.',
@@ -4226,9 +4948,10 @@ export default function App() {
                       ].map((s) => {
                         const IconSup = s.icon;
                         return (
-                          <RouteLink
-                            key={s.to}
-                            to={s.to}
+                          <NavButton
+                            key={s.scrollId}
+                            to="/soporte"
+                            options={{ scrollToId: s.scrollId }}
                             className="group p-4 rounded-2xl bg-[#F6F7FC] hover:bg-white border border-[#E4E7F2] hover:border-[#322D86]/40 transition-all flex flex-col justify-between"
                           >
                             <div>
@@ -4241,15 +4964,14 @@ export default function App() {
                               <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{s.desc}</p>
                             </div>
                             <span className="mt-4 text-xs font-extrabold text-[#322D86] inline-flex items-center gap-1">
-                              <span>Abrir sección</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                              <span>Ir a sección</span>
+                              <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
                             </span>
-                          </RouteLink>
+                          </NavButton>
                         );
                       })}
                     </div>
 
-                    {/* Widget Derecho: Live NOC Waveform */}
                     <div className="col-span-4 rounded-3xl bg-[#14113B] text-white p-5 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between">
@@ -4274,61 +4996,66 @@ export default function App() {
                           </svg>
                         </div>
                         <p className="text-xs text-indigo-200 mt-2">
-                          Atención directa de ingeniería: <strong className="text-white">+58- (424) 271-2180</strong>
+                          Atención de ingeniería Caracas: <strong className="text-white">+58 (424) 271-2180</strong>
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => openWhatsApp('Hola Asimetrix, solicito contacto con la mesa de soporte e ingeniería.')}
-                        className="mt-3 py-2.5 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
+                      <NavButton
+                        to="/soporte"
+                        options={{ scrollToId: 'sec-continuidad' }}
+                        className="mt-3 py-2.5 px-4 rounded-full bg-[#F5B400] hover:bg-[#E0A300] text-[#14113B] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
                       >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        <span>Escalar por WhatsApp Directo</span>
-                      </button>
+                        <Activity className="w-3.5 h-3.5" />
+                        <span>Abrir Triaje NOC y SLAs</span>
+                      </NavButton>
                     </div>
                   </div>
                 )}
 
-                {/* 5. MEGA-MENÚ ORGANIZACIÓN + TORRE CHACAO EXECUTIVE SKYLINE WIDGET */}
+                {/* 5. MEGA-MENÚ ORGANIZACIÓN — MISMA PESTAÑA */}
                 {activeMega === 'organizacion' && (
                   <div className="grid grid-cols-12 gap-6">
                     <div className="col-span-8 grid grid-cols-2 gap-3.5">
                       {[
                         {
-                          to: '/organizacion/identidad',
+                          to: '/organizacion',
+                          opts: { scrollToId: 'sec-identidad' },
                           title: 'Propuesta de Valor, Misión y Visión',
                           desc: 'Nuestro propósito corporativo y liderazgo tecnológico en el mercado venezolano.',
                         },
                         {
-                          to: '/organizacion/valores',
+                          to: '/organizacion',
+                          opts: { scrollToId: 'sec-valores' },
                           title: 'Valores de Ingeniería',
                           desc: 'Rigor arquitectónico, transparencia ejecutiva y ciber-resiliencia por diseño.',
                         },
                         {
-                          to: '/organizacion/metodologia',
+                          to: '/organizacion',
+                          opts: { scrollToId: 'sec-metodologia' },
                           title: 'Metodología en 5 Fases',
                           desc: 'Desde el levantamiento inicial hasta las pruebas DRP y operación AIOps.',
                         },
                         {
                           to: '/contacto',
+                          opts: {},
                           title: 'Sede Torre Chacao (Google Maps)',
                           desc: 'Av. Francisco de Miranda, Torre Chacao 19-02, Piso 7, Caracas.',
                         },
                       ].map((o) => (
-                        <RouteLink
+                        <NavButton
                           key={o.title}
                           to={o.to}
+                          options={o.opts}
                           className="group p-4 rounded-2xl bg-[#F6F7FC] hover:bg-white border border-[#E4E7F2] hover:border-[#322D86]/40 transition-all"
                         >
                           <div className="flex items-center justify-between">
                             <span style={{ fontFamily: "'Montserrat', sans-serif" }} className="text-sm font-extrabold text-slate-950 group-hover:text-[#322D86]">
                               {o.title}
                             </span>
-                            <ArrowUpRight className="w-4 h-4 text-[#F5B400]" />
+                            <ArrowRight className="w-4 h-4 text-[#F5B400]" />
                           </div>
                           <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{o.desc}</p>
-                        </RouteLink>
+                        </NavButton>
                       ))}
                     </div>
 
@@ -4353,13 +5080,13 @@ export default function App() {
                         </p>
                       </div>
 
-                      <RouteLink
+                      <NavButton
                         to="/contacto"
                         className="mt-3 py-2.5 px-4 rounded-full bg-[#F5B400] text-[#14113B] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
                       >
                         <LocateFixed className="w-3.5 h-3.5" />
-                        <span>Abrir Google Maps Interactivo</span>
-                      </RouteLink>
+                        <span>Abrir Mapa Interactivo</span>
+                      </NavButton>
                     </div>
                   </div>
                 )}
@@ -4368,9 +5095,20 @@ export default function App() {
           </div>
         )}
 
-        {/* DRAWER MÓVIL CON ACORDEONES EXPANDIBLES */}
+        {/* DRAWER MÓVIL — 100% EN LA MISMA PESTAÑA */}
         {mobileDrawerOpen && (
           <div className="lg:hidden bg-white border-t border-[#E4E7F2] px-4 pt-4 pb-6 space-y-2 shadow-2xl max-h-[84vh] overflow-y-auto">
+            <NavButton
+              to="/core"
+              className="w-full px-4 py-3 rounded-2xl bg-[#14113B] text-white text-sm font-extrabold flex items-center justify-between"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#F5B400]" />
+                <span>Asimetrix Core · Arquitectura 2026</span>
+              </span>
+              <ArrowRight className="w-4 h-4 text-[#F5B400]" />
+            </NavButton>
+
             {[
               {
                 key: 'sol',
@@ -4384,38 +5122,39 @@ export default function App() {
                 key: 'ali',
                 label: 'Aliados',
                 links: [
-                  { to: '/aliados', t: 'Directorio General de Aliados' },
-                  { to: '/aliados/cloud', t: 'Nube & Productividad' },
-                  { to: '/aliados/infraestructura', t: 'Infraestructura & Redes' },
-                  { to: '/aliados/virtualizacion', t: 'Virtualización & Linux' },
-                  { to: '/aliados/aiops', t: 'Observabilidad, Respaldo & Gobernanza' },
+                  { to: '/aliados', t: 'Directorio General de Aliados', opts: { partnerCategory: 'Todos' } },
+                  { to: '/aliados', t: 'Nube & Productividad', opts: { partnerCategory: 'Nube & Productividad' } },
+                  { to: '/aliados', t: 'Infraestructura & Redes', opts: { partnerCategory: 'Infraestructura & Redes' } },
+                  { to: '/aliados', t: 'Virtualización & Linux', opts: { partnerCategory: 'Virtualización & Linux' } },
+                  { to: '/aliados', t: 'Observabilidad, Respaldo & Gobernanza', opts: { partnerCategory: 'Observabilidad, Respaldo & Gobernanza' } },
                 ],
               },
               {
                 key: 'rec',
                 label: 'Recursos',
                 links: [
-                  { to: '/recursos/diagnostico', t: 'Simulador de Diagnóstico TI' },
-                  { to: '/recursos/modernizar', t: 'Evaluador Modernizar vs. Mantener' },
-                  { to: '/recursos/industrias', t: 'Hub de Industrias' },
+                  { to: '/recursos', t: 'Simulador de Diagnóstico TI', opts: { scrollToId: 'sec-diagnostico' } },
+                  { to: '/recursos', t: 'Guías Ejecutivas CIO', opts: { scrollToId: 'sec-guias' } },
+                  { to: '/recursos', t: 'Evaluador Modernizar vs. Mantener', opts: { scrollToId: 'sec-modernizar' } },
+                  { to: '/recursos', t: 'Hub de Industrias', opts: { scrollToId: 'sec-industrias' } },
                 ],
               },
               {
                 key: 'sop',
                 label: 'Soporte',
                 links: [
-                  { to: '/soporte/continuidad', t: 'Centro de Continuidad & NOC' },
-                  { to: '/soporte/sla', t: 'Modelos de SLA' },
-                  { to: '/soporte/faqs', t: 'Preguntas Frecuentes' },
+                  { to: '/soporte', t: 'Centro de Continuidad & Triaje NOC', opts: { scrollToId: 'sec-continuidad' } },
+                  { to: '/soporte', t: 'Modelos de SLA', opts: { scrollToId: 'sec-sla' } },
+                  { to: '/soporte', t: 'Preguntas Frecuentes', opts: { scrollToId: 'sec-faqs' } },
                 ],
               },
               {
                 key: 'org',
                 label: 'Organización',
                 links: [
-                  { to: '/organizacion/identidad', t: 'Misión, Visión y Propuesta de Valor' },
-                  { to: '/organizacion/valores', t: 'Valores de Ingeniería' },
-                  { to: '/organizacion/metodologia', t: 'Metodología en 5 Fases' },
+                  { to: '/organizacion', t: 'Misión, Visión y Propuesta de Valor', opts: { scrollToId: 'sec-identidad' } },
+                  { to: '/organizacion', t: 'Valores de Ingeniería', opts: { scrollToId: 'sec-valores' } },
+                  { to: '/organizacion', t: 'Metodología en 5 Fases', opts: { scrollToId: 'sec-metodologia' } },
                 ],
               },
             ].map((grp) => {
@@ -4433,14 +5172,15 @@ export default function App() {
                   {open && (
                     <div className="p-2 bg-white space-y-1">
                       {grp.links.map((l) => (
-                        <RouteLink
-                          key={l.to}
+                        <NavButton
+                          key={l.t}
                           to={l.to}
-                          className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#F6F7FC] hover:text-[#322D86]"
+                          options={l.opts}
+                          className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#F6F7FC] hover:text-[#322D86]"
                         >
                           <span>{l.t}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#F5B400]" />
-                        </RouteLink>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#F5B400]" />
+                        </NavButton>
                       ))}
                     </div>
                   )}
@@ -4448,43 +5188,43 @@ export default function App() {
               );
             })}
 
-            <RouteLink
+            <NavButton
               to="/contacto"
+              options={{ focusContactForm: true }}
               className="block w-full py-3.5 px-5 rounded-full bg-[#322D86] text-white text-sm font-bold text-center mt-3"
             >
-              Contacto y Google Maps · Torre Chacao
-            </RouteLink>
+              Hablar con un especialista · Torre Chacao
+            </NavButton>
           </div>
         )}
       </header>
 
       {/* ====================================================================
-          BARRA DE UBICACIÓN EN SUBPÁGINAS (BREADCRUMB EJECUTIVO)
+          BARRA DE UBICACIÓN EN SUBPÁGINAS (BREADCRUMB EN LA MISMA PESTAÑA)
       ==================================================================== */}
-      {route !== '/' && (
+      {currentPath !== '/' && (
         <div className="bg-[#F6F7FC] border-b border-[#E4E7F2]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <RouteLink
+            <NavButton
               to="/"
-              sameTab
               className="inline-flex items-center gap-1.5 font-extrabold text-[#322D86] hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Volver a Inicio</span>
-            </RouteLink>
+            </NavButton>
 
             <span
               style={{ fontFamily: "'JetBrains Mono', monospace" }}
               className="px-3 py-1 rounded-full bg-white border border-[#E4E7F2] text-[11px] font-semibold text-slate-600"
             >
-              asimetrixtech.com{route}
+              asimetrixtech.com{currentPath}
             </span>
           </div>
         </div>
       )}
 
       {/* ====================================================================
-          MODAL COMMAND PALETTE (EXPLORADOR RÁPIDO ⌘K / CTRL+K)
+          MODAL COMMAND PALETTE (⌘K / CTRL+K) — 100% NAVEGACIÓN INTERNA
       ==================================================================== */}
       {cmdOpen && (
         <div
@@ -4502,7 +5242,7 @@ export default function App() {
                 autoFocus
                 value={cmdQuery}
                 onChange={(e) => setCmdQuery(e.target.value)}
-                placeholder="Buscar solución, página dedicada o sitio oficial de aliado (ej. HPE, AWS, Mapa)..."
+                placeholder="Ir a cualquier página, solución o ficha de aliado (ej. Core, HPE, AWS, Mapa)..."
                 className="flex-1 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
               <button
@@ -4515,46 +5255,31 @@ export default function App() {
             </div>
 
             <div className="max-h-80 overflow-y-auto p-2 space-y-1">
-              {commandItems.map((item) =>
-                item.type === 'external' ? (
-                  <a
-                    key={item.label}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setCmdOpen(false)}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-[#F6F7FC] transition-colors"
-                  >
-                    <div>
-                      <div className="text-[10px] font-bold uppercase text-slate-400">{item.group}</div>
-                      <div className="text-xs sm:text-sm font-bold text-slate-900">{item.label}</div>
-                    </div>
-                    <ExternalLink className="w-4 h-4 text-[#F5B400]" />
-                  </a>
-                ) : (
-                  <RouteLink
-                    key={item.to + item.label}
-                    to={item.to}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-[#F6F7FC] transition-colors"
-                  >
-                    <div>
-                      <div className="text-[10px] font-bold uppercase text-[#322D86]">{item.group}</div>
-                      <div className="text-xs sm:text-sm font-bold text-slate-900">{item.label}</div>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#322D86]" />
-                  </RouteLink>
-                )
-              )}
+              {commandItems.map((item) => (
+                <NavButton
+                  key={item.to + item.label}
+                  to={item.to}
+                  options={item.options}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-[#F6F7FC] transition-colors"
+                >
+                  <div>
+                    <div className="text-[10px] font-bold uppercase text-[#322D86]">{item.group}</div>
+                    <div className="text-xs sm:text-sm font-bold text-slate-900">{item.label}</div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#322D86] shrink-0" />
+                </NavButton>
+              ))}
             </div>
           </div>
         </div>
       )}
 
       {/* ====================================================================
-          CONTENIDO DINÁMICO DE LA PÁGINA ACTIVA
+          CONTENIDO DINÁMICO DE LA PÁGINA ACTIVA (MISMA PESTAÑA)
       ==================================================================== */}
       <main className="flex-1">
         {activeSectionKey === 'home' && renderHomePage()}
+        {activeSectionKey === 'core' && renderCorePage()}
         {activeSectionKey === 'soluciones' && renderSolutionsPage()}
         {activeSectionKey === 'aliados' && renderPartnersPage()}
         {activeSectionKey === 'recursos' && renderResourcesPage()}
@@ -4564,15 +5289,15 @@ export default function App() {
       </main>
 
       {/* ====================================================================
-          FOOTER CORPORATIVO MULTIPÁGINA (CERO MENCIÓN AL NÚMERO 13)
+          FOOTER CORPORATIVO MULTIPÁGINA — ENLACES INTERNOS EN MISMA PESTAÑA
       ==================================================================== */}
       <footer className="bg-[#F6F7FC] border-t border-[#E4E7F2] pt-16 pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E4E7F2]">
             <div className="lg:col-span-4 space-y-4">
-              <RouteLink to="/" sameTab className="inline-block">
+              <NavButton to="/" className="inline-block">
                 <AsimetrixLogo size="md" />
-              </RouteLink>
+              </NavButton>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Soluciones tecnológicas innovadoras adaptadas a la realidad de su negocio. Arquitectura multi-cloud, transformación digital, ciberseguridad e infraestructura crítica empresarial.
               </p>
@@ -4583,12 +5308,17 @@ export default function App() {
                 Soluciones Dedicadas
               </h4>
               <ul className="space-y-2 text-sm text-slate-600 font-medium">
+                <li>
+                  <NavButton to="/core" className="hover:text-[#322D86] font-bold inline-flex items-center gap-1">
+                    <span>✦ Asimetrix Core</span>
+                  </NavButton>
+                </li>
                 {SOLUTIONS_CATALOG.map((s) => (
                   <li key={s.slug}>
-                    <RouteLink to={`/soluciones/${s.slug}`} className="hover:text-[#322D86] inline-flex items-center gap-1">
+                    <NavButton to={`/soluciones/${s.slug}`} className="hover:text-[#322D86] inline-flex items-center gap-1">
                       <span>{s.shortTitle}</span>
-                      <ArrowUpRight className="w-3 h-3 opacity-60" />
-                    </RouteLink>
+                      <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+                    </NavButton>
                   </li>
                 ))}
               </ul>
@@ -4600,29 +5330,29 @@ export default function App() {
               </h4>
               <ul className="space-y-2 text-sm text-slate-600 font-medium">
                 <li>
-                  <RouteLink to="/aliados" className="hover:text-[#322D86]">
+                  <NavButton to="/aliados" className="hover:text-[#322D86]">
                     Nuestros Aliados
-                  </RouteLink>
+                  </NavButton>
                 </li>
                 <li>
-                  <RouteLink to="/recursos" className="hover:text-[#322D86]">
+                  <NavButton to="/recursos" className="hover:text-[#322D86]">
                     Recursos &amp; Diagnóstico
-                  </RouteLink>
+                  </NavButton>
                 </li>
                 <li>
-                  <RouteLink to="/soporte" className="hover:text-[#322D86]">
+                  <NavButton to="/soporte" className="hover:text-[#322D86]">
                     Soporte &amp; SLAs
-                  </RouteLink>
+                  </NavButton>
                 </li>
                 <li>
-                  <RouteLink to="/organizacion" className="hover:text-[#322D86]">
+                  <NavButton to="/organizacion" className="hover:text-[#322D86]">
                     Nuestra Organización
-                  </RouteLink>
+                  </NavButton>
                 </li>
                 <li>
-                  <RouteLink to="/contacto" className="hover:text-[#322D86]">
+                  <NavButton to="/contacto" className="hover:text-[#322D86]">
                     Mapa Torre Chacao
-                  </RouteLink>
+                  </NavButton>
                 </li>
               </ul>
             </div>
@@ -4643,7 +5373,7 @@ export default function App() {
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#322D86] shrink-0" />
                   <a href="tel:+584242712180" className="hover:text-[#322D86] font-semibold">
-                    +58- (424) 271-2180
+                    +58 (424) 271-2180
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
